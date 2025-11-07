@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All In One - تواصل معنا</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #333;
+            direction: rtl;
+            text-align: center;
+            background: #fff;
+        }
+
+        header {
+            background: #1A5C1A;
+            padding: 10px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .content {
+            margin-top: 50px;
+            padding: 20px;
+        }
+
+        .contact-info {
+            margin: 20px 0;
+        }
+
+        .contact-info p {
+            margin: 5px 0;
+        }
+
+        .form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .form input, .form textarea {
+            padding: 5px;
+            border: 1px solid #1A5C1A;
+        }
+
+        .form textarea {
+            height: 80px;
+        }
+
+        .form button {
+            background: #1A5C1A;
+            color: #fff;
+            border: none;
+            padding: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <ul class="nav-links">
+            <li><a href="اتصل قبل.html">اتصل بنا</a></li>
+            <li><a href="#">حسابي</a></li>
+           
+        </ul>
+        <div class="logo">
+   
+        </div>
+        <ul class="nav-links">
+            <li><a href="نحن قبل.html">من نحن</a></li>
+           
+            <li><a href="العروض قبل.html">العروض</a></li>
+            <li><a href="الجدول قبل.html">جدول المواعيد</a></li>
+        </ul>
+        <button class="search-btn" onclick="toggleSearch()">🔍</button>
+        <div class="search-container" id="searchBoxContainer">
+            <input type="text" id="searchBox" class="search-box" placeholder="بحث...">
+        </div>
+    </header>
+
+    <div class="content">
+        <div class="contact-info">
+            <p>الموقع: عمان / الأردن</p>
+            <p>رقم الهاتف: +962793858585</p>
+            <p>البريد: info@jgfolf.com</p>
+        </div>
+
+        <form class="form">
+            <input type="text" placeholder="الاسم">
+            <input type="email" placeholder="البريد الإلكتروني">
+            <textarea placeholder="نص الرسالة"></textarea>
+            <button type="submit">إرسال</button>
+        </form>
+    </div>
+</body>
+</html>

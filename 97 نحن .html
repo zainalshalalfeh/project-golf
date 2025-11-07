@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="c:\Users\DELL\OneDrive\سطح المكتب\my project\All_In_One__3_-removebg-preview.png" type="image/png">
+    <title>All In One - من نحن</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            height: 100vh;
+            line-height: 1.6;
+            color: #fff;
+            direction: rtl;
+            font-size: 16px;
+            transition: background-color 0.5s ease;
+            overflow-x: hidden;
+            text-align: center;
+            background-image: url('c:/Users/DELL/OneDrive/سطح المكتب/my project/8786.png');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-color: #fff; /* الخلفية العامة بيضاء */
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background-color: #333;
+            color: white;
+            text-align: center;
+            line-height: 50px;
+            z-index: 1000;
+        }
+
+        .image-container {
+            display: none;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #1a5c1a, #98fb98);
+            padding: 8px 15px;
+            position: fixed;
+            width: 100%;
+            top: 50px;
+            z-index: 1000;
+            box-sizing: border-box;
+            transition: background 0.5s ease;
+        }
+
+        .logo {
+            flex-grow: 1;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .logo img {
+            height: 80px;
+            transition: transform 0.5s ease, filter 0.5s ease;
+            filter: drop-shadow(0 0 10px rgba(152, 251, 152, 0.7));
+        }
+
+        .logo:hover img {
+            transform: scale(1.2) rotate(360deg);
+            filter: drop-shadow(0 0 20px rgba(152, 251, 152, 1));
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            padding: 5px 15px;
+            margin: 0;
+            flex-grow: 2;
+            justify-content: space-evenly;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(152, 251, 152, 0.1));
+            border-radius: 20px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+            transition: background 0.5s ease;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 8px 20px;
+            transition: all 0.4s ease;
+            border-radius: 20px;
+            display: block;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-links a:hover {
+            color: #98fb98;
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #98fb98;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 70%;
+        }
+
+        .news-ticker {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            color: #228B22;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 15px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            z-index: 1001;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        .news-content {
+            display: inline-block;
+            white-space: nowrap;
+            animation: scrollNews 20s linear infinite;
+            padding: 0 20px;
+            transition: color 0.5s ease;
+        }
+
+        @keyframes scrollNews {
+            from { transform: translateX(100%); }
+            to { transform: translateX(-100%); }
+        }
+
+        .content-wrapper {
+            position: relative;
+            width: 100%;
+            background: #fff;
+            padding: 20px;
+            text-align: center;
+            margin-top: 600px;
+        }
+
+        .content-wrapper h2 {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #3e8e41;
+            margin-bottom: 10px;
+            background: none;
+        }
+
+        .content-wrapper hr {
+            border: 1px solid #ccc;
+            width: 50px;
+            margin: 10px auto;
+        }
+
+        .content-wrapper p {
+            font-size: 1.2rem;
+            color: #000;
+            padding: 10px 20px;
+            background: none;
+            border-radius: 0;
+            box-shadow: none;
+            display: block;
+            margin: 10px auto;
+            max-width: 800px;
+            font-family: Arial, sans-serif;
+        }
+
+        .side-control {
+            position: fixed;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            background: #98fb98;
+            color: #228B22;
+            border: 2px solid #228B22;
+            padding: 15px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            z-index: 1002;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .side-control:hover {
+            background: #fff;
+            transform: translateY(-50%) scale(1.2);
+        }
+
+        .control-options {
+            display: none;
+            position: fixed;
+            top: 50%;
+            right: 60px;
+            transform: translateY(-50%);
+            background: rgba(34, 139, 34, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1002;
+            flex-direction: column;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .control-options.active {
+            display: flex;
+        }
+
+        .control-options button {
+            background: #fff;
+            color: #228B22;
+            padding: 10px 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .control-options button img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .control-options button:hover {
+            background: #98fb98;
+            transform: scale(1.05);
+        }
+
+        .control-options button span {
+            font-weight: bold;
+            font-size: 20px;
+            color: #4285f4;
+        }
+
+        .google-search-box {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            background: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .google-search-box:focus {
+            background: #f0f0f0;
+        }
+
+        .search-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: white;
+            cursor: pointer;
+            padding: 0;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.2);
+            color: #98fb98;
+        }
+
+        .search-container {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(34, 139, 34, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            z-index: 1001;
+            animation: popUp 0.3s ease-in-out;
+            transition: background 0.5s ease;
+        }
+
+        @keyframes popUp {
+            from { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        .search-box {
+            width: 300px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            outline: none;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: width 0.3s ease, background 0.5s ease;
+        }
+
+        .search-box:focus {
+            width: 350px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .language-dropdown {
+            background-color: #228B22;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 30px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .language-dropdown:hover {
+            background-color: #98fb98;
+            transform: scale(1.1);
+        }
+
+        .language-options {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #228B22;
+            padding: 10px;
+            border-radius: 10px;
+            width: 150px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: background 0.5s ease;
+        }
+
+        .language-dropdown:hover .language-options {
+            display: block;
+        }
+
+        .language-options a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 8px 0;
+            transition: all 0.3s ease;
+        }
+
+        .language-options a:hover {
+            background-color: #98fb98;
+            border-radius: 5px;
+            transform: translateX(-5px);
+        }
+
+        .nav-links .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .nav-links .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #4CAF50;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        .nav-links .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .nav-links .dropdown-content a:hover {
+            background-color: #3e8e41;
+        }
+
+        .nav-links .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .content-wrapper {
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        h2, h3, h4 {
+            opacity: 0;
+            transform: translateX(-50px) scale(0.8) rotate(-10deg);
+            transition: transform 1.5s ease-in-out, opacity 1.5s ease-in-out;
+        }
+
+        @keyframes grow-shrink {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        h2 {
+            font-size: 3rem;
+            color: #3e8e41;
+        }
+
+        h3 {
+            font-size: 2rem;
+            color: #3e8e41;
+        }
+
+        h4 {
+            font-size: 1.8rem;
+            color: #3e8e41;
+        }
+
+        /* تصميم قسم الشكل أسفل النصوص */
+        .footer-section {
+            position: relative;
+            background: #fff; /* الخلفية بيضاء دائمًا */
+            padding: 40px 0;
+            text-align: center;
+            width: 100%;
+        }
+
+        .footer-section h3 {
+            font-size: 2rem;
+            color: #1a5c1a; /* لون العنوان يتطابق مع لون الدوائر */
+            margin-bottom: 30px; /* زيادة المسافة أسفل العنوان ليظهر بوضوح */
+            transition: color 0.5s ease;
+        }
+
+        .footer-section .icons {
+            display: flex;
+            justify-content: center;
+            gap: 40px; /* المسافة بين الدوائر */
+            margin-bottom: 15px;
+            flex-wrap: nowrap; /* لضمان البقاء في سطر واحد */
+        }
+
+        .footer-section .icon-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 0 0 auto; /* لمنع التمدد الزائد */
+        }
+
+        .footer-section .icon {
+            width: 120px; /* حجم الدوائر */
+            height: 120px;
+            background: #1a5c1a; /* اللون الأخضر الداكن */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            transition: background 0.5s ease;
+        }
+
+        .footer-section .icon img {
+            width: 60px; /* حجم الأيقونات */
+            height: 60px;
+            background: transparent; /* إزالة أي خلفية غير ضرورية */
+            object-fit: contain; /* لضمان ظهور الصورة بشكل واضح ومركز */
+        }
+
+        .footer-section .text {
+            color: #1a5c1a; /* لون النصوص يتطابق مع لون الدوائر */
+            font-size: 16px;
+            font-weight: normal;
+            text-align: center;
+            line-height: 1.4; /* لضبط المسافة بين السطور */
+            max-width: 150px; /* لضمان التفاف النص */
+            transition: color 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="news-ticker" id="newsTicker">
+        <div class="news-content" id="newsContent"></div>
+    </div>
+    <header>
+        <ul class="nav-links">
+            <li>
+                <div class="language-dropdown" id="languageBtn">
+                    🌍
+                    <div class="language-options">
+                        <a href="#" onclick="changeLanguage('ar'); return false;">العربية</a>
+                        <a href="#" onclick="changeLanguage('en'); return false;">English</a>
+                        <a href="#" onclick="changeLanguage('pt'); return false;">Português</a>
+                    </div>
+                </div>
+            </li>
+            <li><a href="يارب .html" id="contactLink">اتصل بنا</a></li>
+            <li><a href="حسابي.html" id="accountLink">حسابي</a></li>
+            <li><a href="ت3غذية بصرية .html" id="visualFeedLink">معرض الصور</a></li>
+        </ul>
+        <div class="logo" onclick="window.location.href='#'">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\All_In_One__2_-removebg-preview.png" alt="شعار الموقع" class="logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="97 نحن .html" id="aboutLink">من نحن</a></li>
+            <li class="dropdown">
+                <a href="#" id="facilitiesLink">المرافق</a>
+                <div class="dropdown-content">
+                    <a href="7457900.html" id="facilityFields">ملاعب</a>
+                    <a href="Untit9779-1.html" id="facilityClubs">نوادي</a>
+                    <a href="4635787.html" id="facilityHotels">الإقامة في الفنادق</a>
+                    <a href="Untitled-.html" id="facilityRestaurants">المطاعم</a>
+                    <a href="968576-2937632-7.html" id="facilityStore">متجر</a>
+                    <a href="68333333333.html" id="facilityActivities">أنشطة أخرى</a>
+                </div>
+            </li>
+            <li><a href="العرو0-9ض  .html" id="offersLink">العروض</a></li>
+            <li><a href="جد6ول المواعيد  .html" id="scheduleLink">جدول المواعيد</a></li>
+        </ul>
+        <button class="search-btn" onclick="toggleSearch()">🔍</button>
+        <div class="search-container" id="searchBoxContainer">
+            <input type="text" id="searchBox" class="search-box" placeholder="بحث..." onblur="validateSearchInput()">
+        </div>
+    </header>
+
+    <button class="side-control" onclick="toggleControls()">⚙️</button>
+    <div class="control-options" id="controlOptions">
+        <button onclick="zoomIn()">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\plus-removebg-preview.png" alt="تكبير"> تكبير
+        </button>
+        <button onclick="zoomOut()">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\minus-removebg-preview.png" alt="تصغير"> تصغير
+        </button>
+        <button onclick="changeTheme('green')">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\image_1024.jpg" alt="أخضر"> أخضر
+        </button>
+        <button onclick="changeTheme('blue')">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\21F8AuUHk7L._AC_UF1000,1000_QL80_.jpg" alt="أزرق"> أزرق
+        </button>
+        <button onclick="changeTheme('dark')">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\images.jpg" alt="داكن"> داكن
+        </button>
+        <button onclick="changeTheme('silver')">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\45483_5.webp" alt="رمادي"> رمادي
+        </button>
+        <button onclick="changeTheme('white')">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\WWCP-1.jpg" alt="أبيض"> أبيض
+        </button>
+        <button onclick="changeTheme('blue-dark')">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\075674ab13515696.jpg" alt="كحلي"> كحلي
+        </button>
+        <button onclick="googleSearch()">
+            <span>G</span> بحث Google
+        </button>
+        <input type="text" id="googleSearchInput" class="google-search-box" placeholder="اكتب هنا للبحث في Google...">
+    </div>
+
+    <div class="content-wrapper">
+        <h2>من نحن</h2>
+        <hr>
+        <p>نحن في هول إن ون فريق شغوف بلعبة الجولف تأسس نادينا عام 1995 بهدف تقديم تجربة رياضية فريدة تجمع بين الاحترافية والترفيه نسعى لتكون وجهة مثالية لعشاق الجولف من جميع المستويات مع فريق عمل متخصص يعمل بجد لضمان راحتكم ورضاكم.</p>
+        <h3>رؤيتنا</h3>
+        <p>نسعى لأن نكون النادي الرائد في تقديم تجارب جولف عالمية المستوى مع التركيز على الاستدامة البيئية ودعم المجتمع المحلي من خلال فعاليات رياضية وتدريبية</p>
+        <h4>تاريخنا</h4>
+        <p>بدأنا كفكرة صغيرة في التسعينيات وتطورنا لنصبح واحدًا من أبرز أندية الجولف في المنطقة حيث استضفنا العديد من البطولات المحلية والدولية وحققنا جوائز عديدة في التصميم والخدمة</p>
+    </div>
+
+    <!-- قسم الشكل أسفل النصوص -->
+    <div class="footer-section">
+        <h3 id="newStrategicTitle">الغايات الاستراتيجية لدينا</h3>
+        <div class="icons">
+            <div class="icon-item">
+                <div class="icon">
+                    <img src="https://img.icons8.com/ios-filled/50/ffffff/golf-ball.png" alt="كرة جولف">
+                </div>
+                <div class="text" id="footerText1">استمتع بأفضل تجربة لعب مع كرات الجولف المميزة</div>
+            </div>
+            <div class="icon-item">
+                <div class="icon">
+                    <img src="https://img.icons8.com/ios-filled/50/ffffff/trophy.png" alt="كأس بطولة">
+                </div>
+                <div class="text" id="footerText2">انضم إلى بطولاتنا واربح كأس الجولف المرموقة</div>
+            </div>
+            <div class="icon-item">
+                <div class="icon">
+                    <img src="https://img.icons8.com/ios-filled/50/ffffff/golf-bag.png" alt="حقيبة جولف">
+                </div>
+                <div class="text" id="footerText3">احصل على أفضل المعدات من حقائب الجولف الحديثة</div>
+            </div>
+            <div class="icon-item">
+                <div class="icon">
+                    <img src="https://img.icons8.com/ios-filled/50/ffffff/map.png" alt="خريطة ملعب">
+                </div>
+                <div class="text" id="footerText4">اكتشف خرائط الملاعب الدولية والمحلية لدينا</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Search
+        function toggleSearch() {
+            const searchBox = document.getElementById("searchBoxContainer");
+            if (searchBox) searchBox.style.display = searchBox.style.display === "block" ? "none" : "block";
+            else console.error("Search box container not found.");
+        }
+
+        // Toggle Control Options
+        function toggleControls() {
+            const controlOptions = document.getElementById("controlOptions");
+            if (controlOptions) controlOptions.classList.toggle("active");
+            else console.error("Control options not found.");
+        }
+
+        // Zoom Functions
+        let currentZoom = 1;
+        function zoomIn() {
+            currentZoom += 0.2;
+            document.body.style.zoom = currentZoom;
+        }
+
+        function zoomOut() {
+            currentZoom = Math.max(0.6, currentZoom - 0.2);
+            document.body.style.zoom = currentZoom;
+        }
+
+        // Change Theme
+        function changeTheme(theme) {
+            const body = document.body;
+            const header = document.querySelector("header");
+            const newsTicker = document.querySelector(".news-ticker");
+            const controlOptions = document.querySelector(".control-options");
+            const searchContainer = document.querySelector(".search-container");
+            const contentWrapper = document.querySelector(".content-wrapper");
+            const footerSection = document.querySelector(".footer-section"); // القسم نفسه
+            const footerCircles = document.querySelectorAll(".footer-section .icon"); // الدوائر في footer-section
+            const footerTexts = document.querySelectorAll(".footer-section .text"); // النصوص في footer-section
+            const footerTitle = document.getElementById("newStrategicTitle"); // العنوان الجديد
+
+            if (theme === "green") {
+                body.style.backgroundColor = "#fff"; // بيضاء دائمًا
+                header.style.background = "linear-gradient(135deg, #1a5c1a, #98fb98)";
+                newsTicker.style.background = "rgba(255, 255, 255, 0.9)";
+                newsTicker.style.color = "#228B22";
+                controlOptions.style.background = "rgba(34, 139, 34, 0.9)";
+                searchContainer.style.background = "rgba(34, 139, 34, 0.9)";
+                contentWrapper.style.background = "#fff";
+                footerSection.style.background = "#fff"; // الخلفية بيضاء
+                document.querySelectorAll("p").forEach(p => {
+                    p.style.background = "none";
+                    p.style.color = "#000";
+                });
+                document.querySelectorAll("h2, h3, h4").forEach(h => {
+                    h.style.color = "#228B22";
+                    h.style.backgroundColor = "none";
+                });
+                footerCircles.forEach(circle => {
+                    circle.style.background = "#1a5c1a"; // لون الدوائر يتغير
+                });
+                footerTexts.forEach(text => {
+                    text.style.color = "#1a5c1a"; // لون النصوص يتطابق مع الدوائر
+                });
+                if (footerTitle) footerTitle.style.color = "#1a5c1a"; // لون العنوان يتطابق مع الدوائر
+            } else if (theme === "blue") {
+                body.style.backgroundColor = "#fff"; // بيضاء دائمًا
+                header.style.background = "rgba(30, 144, 255, 0.9)";
+                newsTicker.style.background = "rgba(230, 240, 255, 0.9)";
+                newsTicker.style.color = "#1e90ff";
+                controlOptions.style.background = "rgba(30, 144, 255, 0.9)";
+                searchContainer.style.background = "rgba(30, 144, 255, 0.9)";
+                contentWrapper.style.background = "#fff";
+                footerSection.style.background = "#fff"; // الخلفية بيضاء
+                document.querySelectorAll("p").forEach(p => {
+                    p.style.background = "none";
+                    p.style.color = "#1e90ff";
+                });
+                document.querySelectorAll("h2, h3, h4").forEach(h => {
+                    h.style.color = "#1e90ff";
+                    h.style.backgroundColor = "none";
+                });
+                footerCircles.forEach(circle => {
+                    circle.style.background = "#1e90ff"; // لون الدوائر يتغير
+                });
+                footerTexts.forEach(text => {
+                    text.style.color = "#1e90ff"; // لون النصوص يتطابق مع الدوائر
+                });
+                if (footerTitle) footerTitle.style.color = "#1e90ff"; // لون العنوان يتطابق مع الدوائر
+            } else if (theme === "dark") {
+                body.style.backgroundColor = "#fff"; // بيضاء دائمًا
+                header.style.background = "rgba(20, 20, 20, 0.9)";
+                newsTicker.style.background = "rgba(51, 51, 51, 0.9)";
+                newsTicker.style.color = "#fff";
+                controlOptions.style.background = "rgba(20, 20, 20, 0.9)";
+                searchContainer.style.background = "rgba(20, 20, 20, 0.9)";
+                contentWrapper.style.background = "#fff";
+                footerSection.style.background = "#fff"; // الخلفية بيضاء
+                document.querySelectorAll("p").forEach(p => {
+                    p.style.background = "none";
+                    p.style.color = "#000";
+                });
+                document.querySelectorAll("h2, h3, h4").forEach(h => {
+                    h.style.color = "#666";
+                    h.style.backgroundColor = "none";
+                });
+                footerCircles.forEach(circle => {
+                    circle.style.background = "#333"; // لون الدوائر يتغير
+                });
+                footerTexts.forEach(text => {
+                    text.style.color = "#333"; // لون النصوص يتطابق مع الدوائر
+                });
+                if (footerTitle) footerTitle.style.color = "#333"; // لون العنوان يتطابق مع الدوائر
+            } else if (theme === "silver") {
+                body.style.backgroundColor = "#fff"; // بيضاء دائمًا
+                header.style.background = "rgba(169, 169, 169, 0.9)";
+                newsTicker.style.background = "rgba(245, 245, 245, 0.9)";
+                newsTicker.style.color = "#666";
+                controlOptions.style.background = "rgba(169, 169, 169, 0.9)";
+                searchContainer.style.background = "rgba(169, 169, 169, 0.9)";
+                contentWrapper.style.background = "#fff";
+                footerSection.style.background = "#fff"; // الخلفية بيضاء
+                document.querySelectorAll("p").forEach(p => {
+                    p.style.background = "none";
+                    p.style.color = "#000";
+                });
+                document.querySelectorAll("h2, h3, h4").forEach(h => {
+                    h.style.color = "#666";
+                    h.style.backgroundColor = "none";
+                });
+                footerCircles.forEach(circle => {
+                    circle.style.background = "#666"; // لون الدوائر يتغير
+                });
+                footerTexts.forEach(text => {
+                    text.style.color = "#666"; // لون النصوص يتطابق مع الدوائر
+                });
+                if (footerTitle) footerTitle.style.color = "#666"; // لون العنوان يتطابق مع الدوائر
+            } else if (theme === "white") {
+                body.style.backgroundColor = "#fff"; // بيضاء دائمًا
+                header.style.background = "rgba(255, 255, 255, 0.9)";
+                newsTicker.style.background = "rgba(240, 240, 240, 0.9)";
+                newsTicker.style.color = "#333";
+                controlOptions.style.background = "rgba(255, 255, 255, 0.9)";
+                searchContainer.style.background = "rgba(255, 255, 255, 0.9)";
+                contentWrapper.style.background = "#fff";
+                footerSection.style.background = "#fff"; // الخلفية بيضاء
+                document.querySelectorAll("p").forEach(p => {
+                    p.style.background = "none";
+                    p.style.color = "#000";
+                });
+                document.querySelectorAll("h2, h3, h4").forEach(h => {
+                    h.style.color = "#333";
+                    h.style.backgroundColor = "none";
+                });
+                footerCircles.forEach(circle => {
+                    circle.style.background = "#333"; // لون الدوائر يتغير
+                });
+                footerTexts.forEach(text => {
+                    text.style.color = "#333"; // لون النصوص يتطابق مع الدوائر
+                });
+                if (footerTitle) footerTitle.style.color = "#333"; // لون العنوان يتطابق مع الدوائر
+            } else if (theme === "blue-dark") {
+                body.style.backgroundColor = "#fff"; // بيضاء دائمًا
+                header.style.background = "rgba(0, 0, 139, 0.9)";
+                newsTicker.style.background = "rgba(25, 25, 112, 0.9)";
+                newsTicker.style.color = "#fff";
+                controlOptions.style.background = "rgba(0, 0, 139, 0.9)";
+                searchContainer.style.background = "rgba(0, 0, 139, 0.9)";
+                contentWrapper.style.background = "#fff";
+                footerSection.style.background = "#fff"; // الخلفية بيضاء
+                document.querySelectorAll("p").forEach(p => {
+                    p.style.background = "none";
+                    p.style.color = "#000";
+                });
+                document.querySelectorAll("h2, h3, h4").forEach(h => {
+                    h.style.color = "#666";
+                    h.style.backgroundColor = "none";
+                });
+                footerCircles.forEach(circle => {
+                    circle.style.background = "#00008b"; // لون الدوائر يتغير
+                });
+                footerTexts.forEach(text => {
+                    text.style.color = "#00008b"; // لون النصوص يتطابق مع الدوائر
+                });
+                if (footerTitle) footerTitle.style.color = "#00008b"; // لون العنوان يتطابق مع الدوائر
+            }
+        }
+
+        // Google Search
+        function googleSearch() {
+            const searchInput = document.getElementById("googleSearchInput");
+            if (searchInput && searchInput.value.trim() !== "") {
+                const query = encodeURIComponent(searchInput.value);
+                window.open(`https://www.google.com/search?q=${query}`, "_blank");
+            } else {
+                alert("يرجى إدخال نص للبحث!");
+            }
+        }
+
+        // Validate Search Input
+        function validateSearchInput() {
+            const searchInput = document.getElementById("searchBox");
+            if (searchInput) {
+                const value = searchInput.value;
+                if (!value.includes("جولف") && document.documentElement.lang === "ar") {
+                    alert("الرجاء إدخال كلمات متعلقة بالجولف.");
+                } else if (!value.toLowerCase().includes("golf") && document.documentElement.lang === "en") {
+                    alert("Please enter golf-related terms.");
+                } else if (!value.toLowerCase().includes("golfe") && document.documentElement.lang === "pt") {
+                    alert("Por favor, insira termos relacionados ao golfe.");
+                }
+            } else {
+                console.error("Search box not found.");
+            }
+        }
+
+        // Change Language
+        function changeLanguage(lang) {
+            const elements = {
+                contactLink: document.getElementById("contactLink"),
+                accountLink: document.getElementById("accountLink"),
+                aboutLink: document.getElementById("aboutLink"),
+                facilitiesLink: document.getElementById("facilitiesLink"),
+                offersLink: document.getElementById("offersLink"),
+                scheduleLink: document.getElementById("scheduleLink"),
+                searchBox: document.getElementById("searchBox"),
+                visualFeedLink: document.getElementById("visualFeedLink"),
+                facilitiesDropdown: document.querySelectorAll(".dropdown-content a"),
+                footerText1: document.getElementById("footerText1"),
+                footerText2: document.getElementById("footerText2"),
+                footerText3: document.getElementById("footerText3"),
+                footerText4: document.getElementById("footerText4"),
+                newStrategicTitle: document.getElementById("newStrategicTitle")
+            };
+
+            if (lang === "en") {
+                document.documentElement.lang = "en";
+                document.documentElement.dir = "ltr";
+                elements.contactLink.textContent = "Contact Us";
+                elements.accountLink.textContent = "My Account";
+                elements.aboutLink.textContent = "About Us";
+                elements.facilitiesLink.textContent = "Facilities";
+                elements.offersLink.textContent = "Offers";
+                elements.scheduleLink.textContent = "Schedule";
+                elements.searchBox.placeholder = "Search...";
+                elements.visualFeedLink.textContent = "Photo gallery";
+                document.querySelectorAll("h2")[0].textContent = "Who We Are";
+                document.querySelectorAll("p")[0].textContent = "At Hole In One, we are a passionate team dedicated to golf, established in 1995 with the aim of providing a unique sporting experience that blends professionalism and entertainment. We strive to be the ideal destination for golf enthusiasts of all levels, with a specialized team working hard to ensure your comfort and satisfaction.";
+                document.querySelectorAll("h3")[0].textContent = "Our Vision";
+                document.querySelectorAll("p")[1].textContent = "We aim to be the leading club in delivering world-class golf experiences, focusing on environmental sustainability and supporting the local community through sports events and training programs.";
+                document.querySelectorAll("h4")[0].textContent = "Our History";
+                document.querySelectorAll("p")[2].textContent = "We started as a small idea in the 1990s and have grown to become one of the region's top golf clubs, hosting numerous local and international tournaments and earning multiple awards for design and service.";
+                elements.facilitiesDropdown.forEach((item, index) => {
+                    const facilityTexts = ["Fields", "Clubs", "Hotel Stays", "Restaurants", "Store", "Other Activities"];
+                    item.textContent = facilityTexts[index];
+                });
+                // ترجمة النصوص في footer-section
+                elements.footerText1.textContent = "Enjoy the best golf experience with our premium golf balls";
+                elements.footerText2.textContent = "Join our tournaments and win the prestigious golf trophy";
+                elements.footerText3.textContent = "Get the best equipment with our modern golf bags";
+                elements.footerText4.textContent = "Explore our international and local course maps";
+                if (elements.newStrategicTitle) elements.newStrategicTitle.textContent = "Our Strategic Goals";
+            } else if (lang === "pt") {
+                document.documentElement.lang = "pt";
+                document.documentElement.dir = "ltr";
+                elements.contactLink.textContent = "Contato";
+                elements.accountLink.textContent = "Minha Conta";
+                elements.aboutLink.textContent = "Sobre Nós";
+                elements.facilitiesLink.textContent = "Instalações";
+                elements.offersLink.textContent = "Ofertas";
+                elements.scheduleLink.textContent = "Agenda";
+                elements.searchBox.placeholder = "Pesquisar...";
+                elements.visualFeedLink.textContent = "Galeria de Fotos";
+                document.querySelectorAll("h2")[0].textContent = "Quem Somos";
+                document.querySelectorAll("p")[0].textContent = "No Hole In One, somos uma equipe apaixonada por golfe, fundada em 1995 com o objetivo de proporcionar uma experiência esportiva única que combina profissionalismo e entretenimento. Buscamos ser o destino ideal para entusiastas do golfe de todos os níveis, com uma equipe especializada que trabalha arduamente para garantir seu conforto e satisfação.";
+                document.querySelectorAll("h3")[0].textContent = "Nossa Visão";
+                document.querySelectorAll("p")[1].textContent = "Nosso objetivo é ser o clube líder em oferecer experiências de golfe de classe mundial, com foco na sustentabilidade ambiental e no apoio à comunidade local por meio de eventos esportivos e programas de treinamento.";
+                document.querySelectorAll("h4")[0].textContent = "Nossa História";
+                document.querySelectorAll("p")[2].textContent = "Começamos como uma pequena ideia nos anos 1990 e crescemos para nos tornar um dos principais clubes de golfe da região, sediando inúmeros torneios locais e internacionais e recebendo vários prêmios por design e serviço.";
+                elements.facilitiesDropdown.forEach((item, index) => {
+                    const facilityTexts = ["Campos", "Clubes", "Estadias em Hotéis", "Restaurantes", "Loja", "Outras Atividades"];
+                    item.textContent = facilityTexts[index];
+                });
+                // ترجمة النصوص في footer-section
+                elements.footerText1.textContent = "Aproveite a melhor experiência de golfe com nossas bolas premium";
+                elements.footerText2.textContent = "Participe de nossos torneios e ganhe o troféu de golfe prestigiado";
+                elements.footerText3.textContent = "Obtenha o melhor equipamento com nossas bolsas de golfe modernas";
+                elements.footerText4.textContent = "Explore nossos mapas de campos internacionais e locais";
+                if (elements.newStrategicTitle) elements.newStrategicTitle.textContent = "Nossos Objetivos Estratégicos";
+            } else {
+                document.documentElement.lang = "ar";
+                document.documentElement.dir = "rtl";
+                elements.contactLink.textContent = "اتصل بنا";
+                elements.accountLink.textContent = "حسابي";
+                elements.aboutLink.textContent = "من نحن";
+                elements.facilitiesLink.textContent = "المرافق";
+                elements.offersLink.textContent = "العروض";
+                elements.scheduleLink.textContent = "جدول المواعيد";
+                elements.searchBox.placeholder = "بحث...";
+                elements.visualFeedLink.textContent = "معرض الصور";
+                document.querySelectorAll("h2")[0].textContent = "من نحن";
+                document.querySelectorAll("p")[0].textContent = "نحن في هول إن ون فريق شغوف بلعبة الجولف تأسس نادينا عام 1995 بهدف تقديم تجربة رياضية فريدة تجمع بين الاحترافية والترفيه نسعى لتكون وجهة مثالية لعشاق الجولف من جميع المستويات مع فريق عمل متخصص يعمل بجد لضمان راحتكم ورضاكم.";
+                document.querySelectorAll("h3")[0].textContent = "رؤيتنا";
+                document.querySelectorAll("p")[1].textContent = "نسعى لأن نكون النادي الرائد في تقديم تجارب جولف عالمية المستوى مع التركيز على الاستدامة البيئية ودعم المجتمع المحلي من خلال فعاليات رياضية وتدريبية";
+                document.querySelectorAll("h4")[0].textContent = "تاريخنا";
+                document.querySelectorAll("p")[2].textContent = "بدأنا كفكرة صغيرة في التسعينيات وتطورنا لنصبح واحدًا من أبرز أندية الجولف في المنطقة حيث استضفنا العديد من البطولات المحلية والدولية وحققنا جوائز عديدة في التصميم والخدمة";
+                elements.facilitiesDropdown.forEach((item, index) => {
+                    const facilityTexts = ["ملاعب", "نوادي", "الإقامة في الفنادق", "المطاعم", "متجر", "أنشطة أخرى"];
+                    item.textContent = facilityTexts[index];
+                });
+                elements.footerText1.textContent = "استمتع بأفضل تجربة لعب مع كرات الجولف المميزة";
+                elements.footerText2.textContent = "انضم إلى بطولاتنا واربح كأس الجولف المرموقة";
+                elements.footerText3.textContent = "احصل على أفضل المعدات من حقائب الجولف الحديثة";
+                elements.footerText4.textContent = "اكتشف خرائط الملاعب الدولية والمحلية لدينا";
+                if (elements.newStrategicTitle) elements.newStrategicTitle.textContent = "الغايات الاستراتيجية لدينا";
+            }
+            updateGolfNews();
+        }
+
+        // News Ticker
+        const golfNews = {
+            ar: [
+                "فريقنا يستعد لاستضافة بطولة جولف دولية كبرى في 2025!",
+                "نقدم دورات تدريبية جديدة للمبتدئين مع المدرب جون سميث.",
+                "تم تجديد ملعب الجولف الرئيسي بتقنيات صديقة للبيئة.",
+                "سارة عبدالله تطلق حملة ترويجية جديدة لجذب السياح.",
+                "أحمد الخالدي يعلن عن خطط لتوسيع النادي في السنوات القادمة."
+            ],
+            en: [
+                "Our team is preparing to host a major international golf tournament in 2025!",
+                "We’re offering new beginner training courses with coach John Smith.",
+                "The main golf course has been renovated with eco-friendly technology.",
+                "Sara Abdullah launches a new promotional campaign to attract tourists.",
+                "Ahmed Al-Khalidi announces plans for club expansion in the coming years."
+            ],
+            pt: [
+                "Nossa equipe está se preparando para sediar um grande torneio internacional de golfe em 2025!",
+                "Oferecemos novos cursos de treinamento para iniciantes com o treinador John Smith.",
+                "O campo de golfe principal foi renovado com tecnologia ecológica.",
+                "Sara Abdullah lança uma nova campanha promocional para atrair turistas.",
+                "Ahmed Al-Khalidi anuncia planos para expansão do clube nos próximos anos."
+            ]
+        };
+
+        let currentNewsIndex = 0;
+
+        function updateGolfNews() {
+            const newsContent = document.getElementById("newsContent");
+            if (newsContent) {
+                const lang = document.documentElement.lang || "ar";
+                newsContent.textContent = golfNews[lang][currentNewsIndex];
+                currentNewsIndex = (currentNewsIndex + 1) % golfNews[lang].length;
+                newsContent.style.animation = "none";
+                void newsContent.offsetWidth;
+                newsContent.style.animation = "scrollNews 20s linear infinite";
+                animateText(newsContent);
+            } else {
+                console.error("News content not found.");
+            }
+        }
+
+        function animateText(element) {
+            if (element) {
+                const text = element.textContent;
+                element.textContent = "";
+                let i = 0;
+                const speed = 50;
+                function type() {
+                    if (i < text.length) {
+                        element.textContent += text.charAt(i);
+                        i++;
+                        setTimeout(type, speed);
+                    }
+                }
+                type();
+            } else {
+                console.error("Element for animation not found.");
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll(".content-wrapper h2, .content-wrapper h3, .content-wrapper h4, .footer-section h3").forEach(element => {
+                setTimeout(() => {
+                    element.style.opacity = 1;
+                    element.style.transform = "translateX(0px) scale(1) rotate(0deg)";
+                }, 500);
+            });
+            // تطبيق اللغة الافتراضية عند التحميل
+            changeLanguage(document.documentElement.lang || "ar");
+        });
+    </script>
+</body>
+</html>

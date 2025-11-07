@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="c:\Users\DELL\OneDrive\سطح المكتب\my project\All_In_One__3_-removebg-preview.png" type="image/png">
+    <title>All In One - ملاعبنا</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            color: #fff;
+            direction: rtl;
+            font-size: 16px;
+            transition: color 0.5s ease;
+            overflow-x: hidden;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background-color: #1A5C1A;
+            color: #fff;
+            text-align: center;
+            line-height: 50px;
+            z-index: 1000;
+            direction: rtl;
+            transition: background-color 0.5s ease;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #1A5C1A, #98FB98);
+            padding: 8px 15px;
+            position: fixed;
+            width: 100%;
+            top: 50px;
+            z-index: 1000;
+            box-sizing: border-box;
+            transition: background 0.5s ease;
+        }
+
+        .logo {
+            flex-grow: 1;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .logo img {
+            height: 80px;
+            transition: transform 0.5s ease, filter 0.5s ease;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.7));
+        }
+
+        .logo:hover img {
+            transform: scale(1.2) rotate(360deg);
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 1));
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            padding: 5px 15px;
+            margin: 0;
+            flex-grow: 2;
+            justify-content: space-evenly;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(152, 251, 152, 0.1));
+            border-radius: 20px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+            transition: background 0.5s ease;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 8px 20px;
+            transition: all 0.4s ease;
+            border-radius: 20px;
+            display: block;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-links a:hover {
+            color: #FFD700;
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #FFD700;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 70%;
+        }
+
+        .news-ticker {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            color: #1A5C1A;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 15px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            z-index: 1001;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        .news-content {
+            display: inline-block;
+            white-space: nowrap;
+            animation: scrollNews 20s linear infinite;
+            padding: 0 20px;
+            transition: color 0.5s ease;
+        }
+
+        @keyframes scrollNews {
+            from { transform: translateX(100%); }
+            to { transform: translateX(-100%); }
+        }
+
+        .content-wrapper {
+            position: relative;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            margin-top: 150px;
+        }
+
+        .video-section {
+            margin-top: 20px;
+            padding: 20px;
+        }
+
+        .video-title {
+            font-size: 2.5rem;
+            color: #1A5C1A;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            transition: color 0.5s ease;
+        }
+
+        .video-section video {
+            width: 80%;
+            max-width: 800px;
+            border: 5px solid #1A5C1A;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: border-color 0.5s ease;
+        }
+
+        .gallery-section {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .gallery-title {
+            font-size: 2rem;
+            color: #1A5C1A;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            transition: color 0.5s ease;
+        }
+
+        .gallery-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .gallery-item {
+            position: relative;
+            width: 300px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border: 3px solid #1A5C1A;
+            border-radius: 5px;
+            transition: border-color 0.5s ease, transform 0.3s ease;
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.05);
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #fff;
+            min-width: 250px;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+            color: #1A5C1A;
+            z-index: 1000;
+            transition: color 0.5s ease;
+            top: -100%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 18px; /* زيادة حجم الخط */
+            font-weight: bold; /* جعل الخط أكثر وضوحًا */
+            line-height: 1.8; /* تحسين تباعد الأسطر */
+            text-align: center; /* محاذاة النص في المنتصف */
+            border: 2px solid #1A5C1A; /* إضافة حدود لتحسين المظهر */
+        }
+
+        .gallery-item:hover .dropdown-content {
+            display: block;
+        }
+
+        .side-control {
+            position: fixed;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            background: #98FB98;
+            color: #1A5C1A;
+            border: 2px solid #1A5C1A;
+            padding: 15px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            z-index: 1002;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .side-control:hover {
+            background: #fff;
+            transform: translateY(-50%) scale(1.2);
+        }
+
+        .control-options {
+            display: none;
+            position: fixed;
+            top: 50%;
+            right: 60px;
+            transform: translateY(-50%);
+            background: rgba(26, 92, 26, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1002;
+            flex-direction: column;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .control-options.active {
+            display: flex;
+        }
+
+        .control-options button {
+            background: #fff;
+            color: #1A5C1A;
+            padding: 10px 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .control-options button img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .control-options button:hover {
+            background: #98FB98;
+            transform: scale(1.05);
+        }
+
+        .control-options button span {
+            font-weight: bold;
+            font-size: 20px;
+            color: #1A5C1A;
+        }
+
+        .google-search-box {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            background: #fff;
+            transition: all 0.3s ease;
+            color: #1A5C1A;
+        }
+
+        .google-search-box:focus {
+            background: #f0f0f0;
+        }
+
+        .search-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #1A5C1A;
+            cursor: pointer;
+            padding: 0;
+            transition: transform 0.3s ease, color 0.5s ease;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.2);
+            color: #98FB98;
+        }
+
+        .search-container {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(26, 92, 26, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            z-index: 1001;
+            animation: popUp 0.3s ease-in-out;
+            transition: background 0.5s ease;
+        }
+
+        @keyframes popUp {
+            from { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        .search-box {
+            width: 300px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            outline: none;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: width 0.3s ease, background 0.5s ease;
+            color: #1A5C1A;
+        }
+
+        .search-box:focus {
+            width: 350px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .language-dropdown {
+            background-color: #1A5C1A;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 30px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .language-dropdown:hover {
+            background-color: #98FB98;
+            transform: scale(1.1);
+        }
+
+        .language-options {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #1A5C1A;
+            padding: 10px;
+            border-radius: 10px;
+            width: 150px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: background 0.5s ease;
+        }
+
+        .language-dropdown:hover .language-options {
+            display: block;
+        }
+
+        .language-options a {
+            color: #fff;
+            text-decoration: none;
+            display: block;
+            padding: 8px 0;
+            transition: all 0.3s ease;
+        }
+
+        .language-options a:hover {
+            background-color: #98FB98;
+            border-radius: 5px;
+            transform: translateX(-5px);
+        }
+
+        .nav-links .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .nav-links .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #1A5C1A;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            transition: background-color 0.5s ease;
+        }
+
+        .nav-links .dropdown-content a {
+            color: #fff;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            transition: color 0.5s ease;
+        }
+
+        .nav-links .dropdown-content a:hover {
+            background-color: #98FB98;
+        }
+
+        .nav-links .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        @media only screen and (max-width: 768px) {
+            .gallery-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            .gallery-item {
+                width: 90%;
+            }
+            .video-section video {
+                width: 90%;
+            }
+            .video-title, .gallery-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar" id="navbar">شريط التنقل</div>
+    <div class="news-ticker" id="newsTicker">
+        <div class="news-content" id="newsContent">أخبار هول ان ون: ملاعب جديدة متاحة! | احجز الآن لتجربة مميزة | بطولات قادمة</div>
+    </div>
+    <header>
+        <ul class="nav-links">
+            <li>
+                <div class="language-dropdown" id="languageBtn">
+                    🌍
+                    <div class="language-options">
+                        <a href="#" onclick="changeLanguage('ar'); return false;">العربية</a>
+                        <a href="#" onclick="changeLanguage('en'); return false;">English</a>
+                        <a href="#" onclick="changeLanguage('pt'); return false;">Português</a>
+                    </div>
+                </div>
+            </li>
+            <li><a href="يارب .html" id="contactLink">اتصل بنا</a></li>
+            <li><a href="حسابي.html" id="accountLink">حسابي</a></li>
+            <li><a href="ت3غذية بصرية .html" id="visualFeedLink">معرض الصور</a></li>
+        </ul>
+        <div class="logo" onclick="window.location.href='#'">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\All_In_One__2_-removebg-preview.png" alt="شعار الموقع" class="logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="97 نحن .html" id="aboutLink">من نحن</a></li>
+            <li class="dropdown">
+                <a href="#" id="facilitiesLink">المرافق</a>
+                <div class="dropdown-content">
+                    <a href="7457900.html" id="facilityFields">ملاعب</a>
+                    <a href="Untit9779-1.html" id="facilityClubs">نوادي</a>
+                    <a href="4635787.html" id="facilityHotels">الإقامة في الفنادق</a>
+                    <a href="Untitled-.html" id="facilityRestaurants">المطاعم</a>
+                    <a href="968576-2937632-7.html" id="facilityStore">متجر</a>
+                    <a href="68333333333.html" id="facilityActivities">أنشطة أخرى</a>
+                </div>
+            </li>
+            <li><a href="العرو0-9ض  .html" id="offersLink">العروض</a></li>
+            <li><a href="جد6ول المواعيد  .html" id="scheduleLink">جدول المواعيد</a></li>
+        </ul>
+        <button class="search-btn" onclick="toggleSearch()">🔍</button>
+        <div class="search-container" id="searchBoxContainer">
+            <input type="text" id="searchBox" class="search-box" placeholder="بحث..." onblur="validateSearchInput()">
+        </div>
+    </header>
+
+    <div class="content-wrapper">
+        <div class="video-section">
+            <h2 class="video-title" id="videoTitle">ملاعبنا</h2>
+            <video controls>
+                <source src="c:\Users\DELL\OneDrive\سطح المكتب\my project\فيديو الملاعب.mp4" type="video/mp4">
+                فيديو غير مدعوم.
+            </video>
+        </div>
+
+        <div class="gallery-section">
+            <h2 class="gallery-title" id="galleryTitle">صور ملاعب الجولف</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\افضل-ملاعب-جولف-في-الرياض.jpg" alt=" ملعب سانت أندروز">
+                    <div class="dropdown-content" id="description1">
+                        <p> ملعب سانت أندروز : ملعب بمساحة 18 حفرة مع تصميم طبيعي وإطلالة خلابة، مثالي للمبتدئين والمحترفين. يمتد على مساحة 120 هكتار، ويحتوي على بحيرات صناعية تضيف تحديًا إضافيًا. يوفر الملعب مرافق تدريب متطورة، متجر للمعدات، ومقهى يطل على الملعب.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\Pinehurst.jpg" alt="ملعب بينيهرست ">
+                    <div class="dropdown-content" id="description2">
+                        <p>ملعب بينيهرست : يتميز بمسار طويل وتحديات طبيعية، مع إضاءة ليلية للعب في الليل. يمتد على مساحة 90 هكتار، ويحتوي على 9 حفر مع مسارات متعرجة. يوفر الملعب عربات جولف كهربائية، منطقة تدريب لتحسين التسديد، ومطعم يقدم وجبات خفيفة</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\Earth-Course-AR17102021.jpg" alt="ملعب فيرمونت جاسبر بارك لودجي ">
+                    <div class="dropdown-content" id="description3">
+                        <p>ملعب فيرمونت جاسبر بارك لودجي: مصمم للبطولات، يحتوي على مرافق حديثة ومساحات خضراء واسعة. يمتد على مساحة 150 هكتار، ويضم 18 حفرة بتصميم احترافي. يشمل الملعب غرف استراحة فاخرة، صالة للحفلات، ومناطق مخصصة لتدريب المحترفين</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="side-control" onclick="toggleControls()">⚙️</button>
+    <div class="control-options" id="controlOptions">
+        <button onclick="zoomIn()" id="zoomInBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\plus-removebg-preview.png" alt="تكبير"> تكبير
+        </button>
+        <button onclick="zoomOut()" id="zoomOutBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\minus-removebg-preview.png" alt="تصغير"> تصغير
+        </button>
+        <button onclick="changeTheme('green')" id="themeGreenBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\image_1024.jpg" alt="أخضر"> أخضر
+        </button>
+        <button onclick="changeTheme('blue')" id="themeBlueBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\21F8AuUHk7L._AC_UF1000,1000_QL80_.jpg" alt="أزرق"> أزرق
+        </button>
+        <button onclick="changeTheme('dark')" id="themeDarkBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\images.jpg" alt="داكن"> داكن
+        </button>
+        <button onclick="changeTheme('silver')" id="themeSilverBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\45483_5.webp" alt="رمادي"> رمادي
+        </button>
+        <button onclick="changeTheme('white')" id="themeWhiteBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\WWCP-1.jpg" alt="أبيض"> أبيض
+        </button>
+        <button onclick="changeTheme('blue-dark')" id="themeBlueDarkBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\075674ab13515696.jpg" alt="كحلي"> كحلي
+        </button>
+        <button onclick="googleSearch()" id="googleSearchBtn">
+            <span>G</span> بحث Google
+        </button>
+        <input type="text" id="googleSearchInput" class="google-search-box" placeholder="اكتب هنا للبحث في Google...">
+    </div>
+
+    <script>
+        function toggleSearch() {
+            const searchBox = document.getElementById("searchBoxContainer");
+            if (searchBox) searchBox.style.display = searchBox.style.display === "block" ? "none" : "block";
+            else console.error("Search box container not found.");
+        }
+
+        function toggleControls() {
+            const controlOptions = document.getElementById("controlOptions");
+            if (controlOptions) controlOptions.classList.toggle("active");
+            else console.error("Control options not found.");
+        }
+
+        let currentZoom = 1;
+        function zoomIn() {
+            currentZoom = Math.min(2, currentZoom + 0.2);
+            document.body.style.zoom = currentZoom;
+        }
+
+        function zoomOut() {
+            currentZoom = Math.max(0.5, currentZoom - 0.2);
+            document.body.style.zoom = currentZoom;
+        }
+
+        function changeTheme(theme) {
+            const header = document.querySelector("header");
+            const newsTicker = document.querySelector(".news-ticker");
+            const navbar = document.querySelector(".navbar");
+            const videoTitle = document.querySelector(".video-title");
+            const galleryTitle = document.querySelector(".gallery-title");
+            const galleryItems = document.querySelectorAll(".gallery-item");
+            const searchBox = document.querySelector(".search-box");
+            const googleSearchBox = document.querySelector(".google-search-box");
+            const controlOptions = document.querySelector(".control-options");
+            const sideControl = document.querySelector(".side-control");
+            const navLinks = document.querySelectorAll(".nav-links a");
+            const dropdownContent = document.querySelectorAll(".dropdown-content");
+            const languageDropdown = document.querySelector(".language-dropdown");
+            const languageOptions = document.querySelector(".language-options");
+            const searchBtn = document.querySelector(".search-btn");
+
+            if (theme === "green") {
+                header.style.background = "linear-gradient(135deg, #1A5C1A, #98FB98)";
+                navbar.style.backgroundColor = "#1A5C1A";
+                newsTicker.style.background = "rgba(26, 92, 26, 0.9)";
+                newsTicker.style.color = "#fff";
+                videoTitle.style.color = "#1A5C1A";
+                galleryTitle.style.color = "#1A5C1A";
+                galleryItems.forEach(item => {
+                    item.querySelector("img").style.borderColor = "#1A5C1A";
+                    item.querySelector(".dropdown-content").style.color = "#1A5C1A";
+                    item.querySelector(".dropdown-content").style.borderColor = "#1A5C1A";
+                });
+                searchBox.style.color = "#1A5C1A";
+                googleSearchBox.style.color = "#1A5C1A";
+                controlOptions.style.background = "rgba(26, 92, 26, 0.9)";
+                sideControl.style.background = "#98FB98";
+                sideControl.style.color = "#1A5C1A";
+                sideControl.style.borderColor = "#1A5C1A";
+                navLinks.forEach(link => link.style.color = "#fff");
+                dropdownContent.forEach(content => {
+                    content.style.backgroundColor = "#fff";
+                    content.style.color = "#1A5C1A";
+                });
+                languageDropdown.style.backgroundColor = "#1A5C1A";
+                languageOptions.style.backgroundColor = "#1A5C1A";
+                searchBtn.style.color = "#1A5C1A";
+            } else if (theme === "blue") {
+                header.style.background = "linear-gradient(135deg, #1E3A8A, #60A5FA)";
+                navbar.style.backgroundColor = "#1E3A8A";
+                newsTicker.style.background = "rgba(30, 58, 138, 0.9)";
+                newsTicker.style.color = "#fff";
+                videoTitle.style.color = "#1E3A8A";
+                galleryTitle.style.color = "#1E3A8A";
+                galleryItems.forEach(item => {
+                    item.querySelector("img").style.borderColor = "#1E3A8A";
+                    item.querySelector(".dropdown-content").style.color = "#1E3A8A";
+                    item.querySelector(".dropdown-content").style.borderColor = "#1E3A8A";
+                });
+                searchBox.style.color = "#1E3A8A";
+                googleSearchBox.style.color = "#1E3A8A";
+                controlOptions.style.background = "rgba(30, 58, 138, 0.9)";
+                sideControl.style.background = "#87CEEB";
+                sideControl.style.color = "#1E3A8A";
+                sideControl.style.borderColor = "#1E3A8A";
+                navLinks.forEach(link => link.style.color = "#fff");
+                dropdownContent.forEach(content => {
+                    content.style.backgroundColor = "#fff";
+                    content.style.color = "#1E3A8A";
+                });
+                languageDropdown.style.backgroundColor = "#1E3A8A";
+                languageOptions.style.backgroundColor = "#1E3A8A";
+                searchBtn.style.color = "#1E3A8A";
+            } else if (theme === "dark") {
+                header.style.background = "linear-gradient(135deg, #333, #666)";
+                navbar.style.backgroundColor = "#333";
+                newsTicker.style.background = "rgba(51, 51, 51, 0.9)";
+                newsTicker.style.color = "#fff";
+                videoTitle.style.color = "#fff";
+                galleryTitle.style.color = "#fff";
+                galleryItems.forEach(item => {
+                    item.querySelector("img").style.borderColor = "#333";
+                    item.querySelector(".dropdown-content").style.color = "#fff";
+                    item.querySelector(".dropdown-content").style.borderColor = "#333";
+                });
+                searchBox.style.color = "#fff";
+                googleSearchBox.style.color = "#fff";
+                controlOptions.style.background = "rgba(51, 51, 51, 0.9)";
+                sideControl.style.background = "#808080";
+                sideControl.style.color = "#fff";
+                sideControl.style.borderColor = "#333";
+                navLinks.forEach(link => link.style.color = "#fff");
+                dropdownContent.forEach(content => {
+                    content.style.backgroundColor = "#fff";
+                    content.style.color = "#fff";
+                });
+                languageDropdown.style.backgroundColor = "#333";
+                languageOptions.style.backgroundColor = "#333";
+                searchBtn.style.color = "#fff";
+            } else if (theme === "silver") {
+                header.style.background = "linear-gradient(135deg, #C0C0C0, #D3D3D3)";
+                navbar.style.backgroundColor = "#C0C0C0";
+                newsTicker.style.background = "rgba(169, 169, 169, 0.9)";
+                newsTicker.style.color = "#fff";
+                videoTitle.style.color = "#666";
+                galleryTitle.style.color = "#666";
+                galleryItems.forEach(item => {
+                    item.querySelector("img").style.borderColor = "#C0C0C0";
+                    item.querySelector(".dropdown-content").style.color = "#666";
+                    item.querySelector(".dropdown-content").style.borderColor = "#C0C0C0";
+                });
+                searchBox.style.color = "#666";
+                googleSearchBox.style.color = "#666";
+                controlOptions.style.background = "rgba(169, 169, 169, 0.9)";
+                sideControl.style.background = "#DCDCDC";
+                sideControl.style.color = "#666";
+                sideControl.style.borderColor = "#C0C0C0";
+                navLinks.forEach(link => link.style.color = "#fff");
+                dropdownContent.forEach(content => {
+                    content.style.backgroundColor = "#fff";
+                    content.style.color = "#666";
+                });
+                languageDropdown.style.backgroundColor = "#C0C0C0";
+                languageOptions.style.backgroundColor = "#C0C0C0";
+                searchBtn.style.color = "#666";
+            } else if (theme === "white") {
+                header.style.background = "linear-gradient(135deg, #fff, #f0f0f0)";
+                navbar.style.backgroundColor = "#fff";
+                newsTicker.style.background = "rgba(240, 240, 240, 0.9)";
+                newsTicker.style.color = "#333";
+                videoTitle.style.color = "#333";
+                galleryTitle.style.color = "#333";
+                galleryItems.forEach(item => {
+                    item.querySelector("img").style.borderColor = "#333";
+                    item.querySelector(".dropdown-content").style.color = "#333";
+                    item.querySelector(".dropdown-content").style.borderColor = "#333";
+                });
+                searchBox.style.color = "#333";
+                googleSearchBox.style.color = "#333";
+                controlOptions.style.background = "rgba(240, 240, 240, 0.9)";
+                sideControl.style.background = "#f0f0f0";
+                sideControl.style.color = "#333";
+                sideControl.style.borderColor = "#333";
+                navLinks.forEach(link => link.style.color = "#333");
+                dropdownContent.forEach(content => {
+                    content.style.backgroundColor = "#fff";
+                    content.style.color = "#333";
+                });
+                languageDropdown.style.backgroundColor = "#fff";
+                languageOptions.style.backgroundColor = "#fff";
+                searchBtn.style.color = "#333";
+            } else if (theme === "blue-dark") {
+                header.style.background = "linear-gradient(135deg, #000080, #1E90FF)";
+                navbar.style.backgroundColor = "#000080";
+                newsTicker.style.background = "rgba(0, 0, 139, 0.9)";
+                newsTicker.style.color = "#fff";
+                videoTitle.style.color = "#fff";
+                galleryTitle.style.color = "#fff";
+                galleryItems.forEach(item => {
+                    item.querySelector("img").style.borderColor = "#000080";
+                    item.querySelector(".dropdown-content").style.color = "#fff";
+                    item.querySelector(".dropdown-content").style.borderColor = "#000080";
+                });
+                searchBox.style.color = "#fff";
+                googleSearchBox.style.color = "#fff";
+                controlOptions.style.background = "rgba(0, 0, 139, 0.9)";
+                sideControl.style.background = "#4169E1";
+                sideControl.style.color = "#fff";
+                sideControl.style.borderColor = "#000080";
+                navLinks.forEach(link => link.style.color = "#fff");
+                dropdownContent.forEach(content => {
+                    content.style.backgroundColor = "#fff";
+                    content.style.color = "#fff";
+                });
+                languageDropdown.style.backgroundColor = "#000080";
+                languageOptions.style.backgroundColor = "#000080";
+                searchBtn.style.color = "#fff";
+            }
+        }
+
+        function googleSearch() {
+            const searchInput = document.getElementById("googleSearchInput");
+            if (searchInput && searchInput.value.trim() !== "") {
+                const query = encodeURIComponent(searchInput.value);
+                window.open(`https://www.google.com/search?q=${query}`, "_blank");
+            } else {
+                alert("يرجى إدخال نص للبحث!");
+            }
+        }
+
+        function validateSearchInput() {
+            const searchInput = document.getElementById("searchBox");
+            if (searchInput) {
+                const value = searchInput.value;
+                if (!value.includes("ملعب")) {
+                    alert("الرجاء إدخال كلمات متعلقة بالملاعب.");
+                }
+            } else {
+                console.error("Search box not found.");
+            }
+        }
+
+        function changeLanguage(lang) {
+    const elements = {
+        contactLink: document.getElementById("contactLink"),
+        accountLink: document.getElementById("accountLink"),
+        visualFeedLink: document.getElementById("visualFeedLink"),
+        aboutLink: document.getElementById("aboutLink"),
+        facilitiesLink: document.getElementById("facilitiesLink"),
+        offersLink: document.getElementById("offersLink"),
+        scheduleLink: document.getElementById("scheduleLink"),
+        searchBox: document.getElementById("searchBox"),
+        facilityFields: document.getElementById("facilityFields"),
+        facilityClubs: document.getElementById("facilityClubs"),
+        facilityHotels: document.getElementById("facilityHotels"),
+        facilityRestaurants: document.getElementById("facilityRestaurants"),
+        facilityStore: document.getElementById("facilityStore"),
+        facilityActivities: document.getElementById("facilityActivities"),
+        zoomInBtn: document.getElementById("zoomInBtn"),
+        zoomOutBtn: document.getElementById("zoomOutBtn"),
+        themeGreenBtn: document.getElementById("themeGreenBtn"),
+        themeBlueBtn: document.getElementById("themeBlueBtn"),
+        themeDarkBtn: document.getElementById("themeDarkBtn"),
+        themeSilverBtn: document.getElementById("themeSilverBtn"),
+        themeWhiteBtn: document.getElementById("themeWhiteBtn"),
+        themeBlueDarkBtn: document.getElementById("themeBlueDarkBtn"),
+        googleSearchBtn: document.getElementById("googleSearchBtn"),
+        googleSearchInput: document.getElementById("googleSearchInput"),
+        newsContent: document.getElementById("newsContent"),
+        videoTitle: document.getElementById("videoTitle"),
+        galleryTitle: document.getElementById("galleryTitle"),
+        description1: document.getElementById("description1"),
+        description2: document.getElementById("description2"),
+        description3: document.getElementById("description3")
+    };
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+    if (lang === "en") {
+        elements.contactLink.textContent = "Contact Us";
+        elements.accountLink.textContent = "My Account";
+        elements.visualFeedLink.textContent = "Photo Gallery";
+        elements.aboutLink.textContent = "About Us";
+        elements.facilitiesLink.textContent = "Facilities";
+        elements.offersLink.textContent = "Offers";
+        elements.scheduleLink.textContent = "Schedule";
+        elements.searchBox.placeholder = "Search...";
+        elements.facilityFields.textContent = "Fields";
+        elements.facilityClubs.textContent = "Clubs";
+        elements.facilityHotels.textContent = "Hotel Stays";
+        elements.facilityRestaurants.textContent = "Restaurants";
+        elements.facilityStore.textContent = "Store";
+        elements.facilityActivities.textContent = "Other Activities";
+        elements.zoomInBtn.lastChild.nodeValue = " Zoom In";
+        elements.zoomOutBtn.lastChild.nodeValue = " Zoom Out";
+        elements.themeGreenBtn.lastChild.nodeValue = " Green";
+        elements.themeBlueBtn.lastChild.nodeValue = " Blue";
+        elements.themeDarkBtn.lastChild.nodeValue = " Dark";
+        elements.themeSilverBtn.lastChild.nodeValue = " Silver";
+        elements.themeWhiteBtn.lastChild.nodeValue = " White";
+        elements.themeBlueDarkBtn.lastChild.nodeValue = " Dark Blue";
+        elements.googleSearchBtn.lastChild.nodeValue = " Google Search";
+        elements.googleSearchInput.placeholder = "Type here to search on Google...";
+        elements.newsContent.textContent = "Hole in One News: New Fields Available! | Book Now for a Unique Experience | Upcoming Tournaments";
+        elements.videoTitle.textContent = "Our Fields";
+        elements.galleryTitle.textContent = "Golf Fields Gallery";
+        elements.description1.innerHTML = "<p>St. Andrews Field: An 18-hole course with a natural design and stunning views, perfect for beginners and professionals. Spanning 120 hectares, it features artificial lakes adding an extra challenge. The field offers advanced training facilities, an equipment store, and a café overlooking the course.</p>";
+        elements.description2.innerHTML = "<p>Pinehurst Field: Features a long course with natural challenges, including night lighting for evening play. Covering 90 hectares, it includes 9 holes with winding paths. The field provides electric golf carts, a training area for swing improvement, and a restaurant serving light meals.</p>";
+        elements.description3.innerHTML = "<p>Fairmont Jasper Park Lodge Field: Designed for tournaments, with modern facilities and vast green spaces. Spanning 150 hectares, it features 18 holes with a professional design. The field includes luxury lounges, an event hall, and dedicated areas for professional training.</p>";
+    } else if (lang === "pt") {
+        elements.contactLink.textContent = "Contato";
+        elements.accountLink.textContent = "Minha Conta";
+        elements.visualFeedLink.textContent = "Galeria de Fotos";
+        elements.aboutLink.textContent = "Sobre Nós";
+        elements.facilitiesLink.textContent = "Instalações";
+        elements.offersLink.textContent = "Ofertas";
+        elements.scheduleLink.textContent = "Cronograma";
+        elements.searchBox.placeholder = "Pesquisar...";
+        elements.facilityFields.textContent = "Campos";
+        elements.facilityClubs.textContent = "Clubes";
+        elements.facilityHotels.textContent = "Estadias em Hotéis";
+        elements.facilityRestaurants.textContent = "Restaurantes";
+        elements.facilityStore.textContent = "Loja";
+        elements.facilityActivities.textContent = "Outras Atividades";
+        elements.zoomInBtn.lastChild.nodeValue = " Aumentar Zoom";
+        elements.zoomOutBtn.lastChild.nodeValue = " Diminuir Zoom";
+        elements.themeGreenBtn.lastChild.nodeValue = " Verde";
+        elements.themeBlueBtn.lastChild.nodeValue = " Azul";
+        elements.themeDarkBtn.lastChild.nodeValue = " Escuro";
+        elements.themeSilverBtn.lastChild.nodeValue = " Prata";
+        elements.themeWhiteBtn.lastChild.nodeValue = " Branco";
+        elements.themeBlueDarkBtn.lastChild.nodeValue = " Azul Escuro";
+        elements.googleSearchBtn.lastChild.nodeValue = " Pesquisa Google";
+        elements.googleSearchInput.placeholder = "Digite aqui para pesquisar no Google...";
+        elements.newsContent.textContent = "Notícias do Hole in One: Novos Campos Disponíveis! | Reserve Agora para uma Experiência Única | Torneios Futuros";
+        elements.videoTitle.textContent = "Nossos Campos";
+        elements.galleryTitle.textContent = "Galeria de Campos de Golfe";
+        elements.description1.innerHTML = "<p>Campo de St. Andrews: Um campo de 18 buracos com design natural e vistas deslumbrantes, perfeito para iniciantes e profissionais. Abrange 120 hectares e possui lagos artificiais que adicionam um desafio extra. O campo oferece instalações de treinamento avançadas, uma loja de equipamentos e um café com vista para o campo.</p>";
+        elements.description2.innerHTML = "<p>Campo de Pinehurst: Possui um percurso longo com desafios naturais, incluindo iluminação noturna para jogar à noite. Cobre 90 hectares e inclui 9 buracos com caminhos sinuosos. O campo fornece carrinhos de golfe elétricos, uma área de treinamento para melhorar o swing e um restaurante que serve refeições leves.</p>";
+        elements.description3.innerHTML = "<p>Campo de Fairmont Jasper Park Lodge: Projetado para torneios, com instalações modernas e amplos espaços verdes. Abrange 150 hectares e possui 18 buracos com design profissional. O campo inclui lounges de luxo, um salão de eventos e áreas dedicadas para treinamento profissional.</p>";
+    } else {
+        elements.contactLink.textContent = "اتصل بنا";
+        elements.accountLink.textContent = "حسابي";
+        elements.visualFeedLink.textContent = "معرض الصور";
+        elements.aboutLink.textContent = "من نحن";
+        elements.facilitiesLink.textContent = "المرافق";
+        elements.offersLink.textContent = "العروض";
+        elements.scheduleLink.textContent = "جدول المواعيد";
+        elements.searchBox.placeholder = "بحث...";
+        elements.facilityFields.textContent = "ملاعب";
+        elements.facilityClubs.textContent = "نوادي";
+        elements.facilityHotels.textContent = "الإقامة في الفنادق";
+        elements.facilityRestaurants.textContent = "المطاعم";
+        elements.facilityStore.textContent = "متجر";
+        elements.facilityActivities.textContent = "أنشطة أخرى";
+        elements.zoomInBtn.lastChild.nodeValue = " تكبير";
+        elements.zoomOutBtn.lastChild.nodeValue = " تصغير";
+        elements.themeGreenBtn.lastChild.nodeValue = " أخضر";
+        elements.themeBlueBtn.lastChild.nodeValue = " أزرق";
+        elements.themeDarkBtn.lastChild.nodeValue = " داكن";
+        elements.themeSilverBtn.lastChild.nodeValue = " رمادي";
+        elements.themeWhiteBtn.lastChild.nodeValue = " أبيض";
+        elements.themeBlueDarkBtn.lastChild.nodeValue = " كحلي";
+        elements.googleSearchBtn.lastChild.nodeValue = " بحث Google";
+        elements.googleSearchInput.placeholder = "اكتب هنا للبحث في Google...";
+        elements.newsContent.textContent = "أخبار هول ان ون: ملاعب جديدة متاحة! | احجز الآن لتجربة مميزة | بطولات قادمة";
+        elements.videoTitle.textContent = "ملاعبنا";
+        elements.galleryTitle.textContent = "صور ملاعب الجولف";
+        elements.description1.innerHTML = "<p>ملعب سانت أندروز: ملعب بمساحة 18 حفرة مع تصميم طبيعي وإطلالة خلابة، مثالي للمبتدئين والمحترفين. يمتد على مساحة 120 هكتار، ويحتوي على بحيرات صناعية تضيف تحديًا إضافيًا. يوفر الملعب مرافق تدريب متطورة، متجر للمعدات، ومقهى يطل على الملعب.</p>";
+        elements.description2.innerHTML = "<p>ملعب بينيهرست: يتميز بمسار طويل وتحديات طبيعية، مع إضاءة ليلية للعب في الليل. يمتد على مساحة 90 هكتار، ويحتوي على 9 حفر مع مسارات متعرجة. يوفر الملعب عربات جولف كهربائية، منطقة تدريب لتحسين التسديد، ومطعم يقدم وجبات خفيفة.</p>";
+        elements.description3.innerHTML = "<p>ملعب فيرمونت جاسبر بارك لودجي: مصمم للبطولات، يحتوي على مرافق حديثة ومساحات خضراء واسعة. يمتد على مساحة 150 هكتار، ويضم 18 حفرة بتصميم احترافي. يشمل الملعب غرف استراحة فاخرة، صالة للحفلات، ومناطق مخصصة لتدريب المحترفين.</p>";
+    }
+}
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            changeLanguage(document.documentElement.lang || "ar");
+            changeTheme("green");
+        });
+    </script>
+</body>
+</html>

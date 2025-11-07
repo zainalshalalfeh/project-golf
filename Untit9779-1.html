@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="c:\Users\DELL\OneDrive\سطح المكتب\my project\All_In_One__3_-removebg-preview.png" type="image/png">
+    <title>All In One - النوادي الخاصة بنا</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            color: #fff; /* اللون الافتراضي للنصوص */
+            direction: rtl;
+            font-size: 16px;
+            transition: background-color 0.5s ease, color 0.5s ease;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background-color: #1A5C1A; /* اللون الافتراضي لشريط التنقل */
+            color: #fff;
+            text-align: center;
+            line-height: 50px;
+            z-index: 1000;
+            direction: rtl !important; /* اتجاه ثابت دائم لشريط التنقل */
+            transition: background-color 0.5s ease, color 0.5s ease, height 0.5s ease; /* إضافة انتقال للارتفاع */
+        }
+
+        .navbar.small {
+            height: 30px; /* الارتفاع عند تصغيره */
+            line-height: 30px; /* تحديث خط النص مع الارتفاع */
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #1A5C1A, #98FB98);
+            padding: 8px 15px;
+            position: fixed;
+            width: 100%;
+            top: 50px;
+            z-index: 1000;
+            box-sizing: border-box;
+            transition: background 0.5s ease;
+            direction: rtl; /* اتجاه ثابت لـ header */
+        }
+
+        .logo {
+            flex-grow: 1;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .logo img {
+            height: 80px;
+            transition: transform 0.5s ease, filter 0.5s ease;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.7));
+        }
+
+        .logo:hover img {
+            transform: scale(1.2) rotate(360deg);
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 1));
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            padding: 5px 15px;
+            margin: 0;
+            flex-grow: 2;
+            justify-content: space-evenly;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(152, 251, 152, 0.1));
+            border-radius: 20px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+            transition: background 0.5s ease;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 8px 20px;
+            transition: all 0.4s ease;
+            border-radius: 20px;
+            display: block;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-links a:hover {
+            color: #FFD700;
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #FFD700;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 70%;
+        }
+
+        .news-ticker {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9); /* اللون الافتراضي لشريط الأخبار */
+            color: #1A5C1A; /* اللون الافتراضي لنصوص شريط الأخبار */
+            font-size: 20px;
+            font-weight: bold;
+            padding: 15px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            z-index: 1001;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        .news-content {
+            display: inline-block;
+            white-space: nowrap;
+            animation: scrollNews 20s linear infinite;
+            padding: 0 20px;
+            transition: color 0.5s ease;
+        }
+
+        @keyframes scrollNews {
+            from { transform: translateX(100%); }
+            to { transform: translateX(-100%); }
+        }
+
+        .clubs-title {
+            font-size: 2.5rem;
+            color: #4d944d;
+            font-weight: bold;
+            margin-top: 150px; /* مسافة من أعلى الصفحة (بعد الشريط والهيدر) */
+            margin-bottom: 20px; /* مسافة قبل الصورة */
+            text-align: center;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            transition: color 0.5s ease; /* إضافة انتقال للون */
+        }
+
+        .club-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            margin-top: 0; /* تم إزالة margin-top لأن العنوان يتحكم بالمسافة */
+            border-bottom: 5px solid #1A5C1A;
+        }
+
+        .club-section {
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            color: #1A5C1A;
+            transition: color 0.5s ease;
+        }
+
+        .club-section h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            transition: color 0.5s ease; /* إضافة انتقال للون */
+        }
+
+        .club-section .short-desc {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            transition: color 0.5s ease; /* إضافة انتقال للون */
+        }
+
+        .club-section .more-info {
+            display: none;
+            font-size: 1.1rem;
+            margin-top: 10px;
+            transition: color 0.5s ease; /* إضافة انتقال للون */
+        }
+
+        .club-section .read-more {
+            background: #1A5C1A;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease, color 0.5s ease;
+        }
+
+        .club-section .read-more:hover {
+            background: #98FB98;
+            color: #1A5C1A;
+        }
+
+        .side-control {
+            position: fixed;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            background: #98FB98;
+            color: #1A5C1A;
+            border: 2px solid #1A5C1A;
+            padding: 15px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            z-index: 1002;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .side-control:hover {
+            background: #fff;
+            transform: translateY(-50%) scale(1.2);
+        }
+
+        .control-options {
+            display: none;
+            position: fixed;
+            top: 50%;
+            right: 60px;
+            transform: translateY(-50%);
+            background: rgba(26, 92, 26, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1002;
+            flex-direction: column;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .control-options.active {
+            display: flex;
+        }
+
+        .control-options button {
+            background: #fff;
+            color: #1A5C1A;
+            padding: 10px 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .control-options button img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .control-options button:hover {
+            background: #98FB98;
+            transform: scale(1.05);
+        }
+
+        .control-options button span {
+            font-weight: bold;
+            font-size: 20px; /* الحجم الافتراضي لجميع الأزرار */
+            color: #1A5C1A;
+        }
+
+        #googleSearchBtn span {
+            font-size: 16px; /* تصغير حجم خط زر بحث Google فقط */
+        }
+
+        .google-search-box {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            background: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .google-search-box:focus {
+            background: #f0f0f0;
+        }
+
+        .search-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #1A5C1A;
+            cursor: pointer;
+            padding: 0;
+            transition: transform 0.3s ease, color 0.5s ease;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.2);
+            color: #98FB98;
+        }
+
+        .search-container {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(26, 92, 26, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            z-index: 1001;
+            animation: popUp 0.3s ease-in-out;
+            transition: background 0.5s ease;
+        }
+
+        @keyframes popUp {
+            from { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        .search-box {
+            width: 300px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            outline: none;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: width 0.3s ease, background 0.5s ease;
+        }
+
+        .search-box:focus {
+            width: 350px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .language-dropdown {
+            background-color: #1A5C1A;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 30px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .language-dropdown:hover {
+            background-color: #98FB98;
+            transform: scale(1.1);
+        }
+
+        .language-options {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #1A5C1A;
+            padding: 10px;
+            border-radius: 10px;
+            width: 150px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: background 0.5s ease;
+        }
+
+        .language-dropdown:hover .language-options {
+            display: block;
+        }
+
+        .language-options a {
+            color: #fff;
+            text-decoration: none;
+            display: block;
+            padding: 8px 0;
+            transition: all 0.3s ease;
+        }
+
+        .language-options a:hover {
+            background-color: #98FB98;
+            border-radius: 5px;
+            transform: translateX(-5px);
+        }
+
+        .nav-links .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .nav-links .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #1A5C1A;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        .nav-links .dropdown-content a {
+            color: #fff;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .nav-links .dropdown-content a:hover {
+            background-color: #98FB98;
+        }
+
+        .nav-links .dropdown:hover .dropdown-content {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar" id="navbar">شريط التنقل</div>
+    <div class="news-ticker" id="newsTicker">
+        <div class="news-content" id="newsContent">أخبار هول ان ون: عروض جديدة متاحة اليوم! | احجز الآن للحصول على خصم 20% | فعاليات رياضية قادمة</div>
+    </div>
+    <header>
+        <ul class="nav-links">
+            <li>
+                <div class="language-dropdown" id="languageBtn">
+                    🌍
+                    <div class="language-options">
+                        <a href="#" onclick="changeLanguage('ar'); return false;">العربية</a>
+                        <a href="#" onclick="changeLanguage('en'); return false;">English</a>
+                        <a href="#" onclick="changeLanguage('pt'); return false;">Português</a>
+                    </div>
+                </div>
+            </li>
+            <li><a href="يارب .html" id="contactLink">اتصل بنا</a></li>
+            <li><a href="حسابي.html" id="accountLink">حسابي</a></li>
+            <li><a href="ت3غذية بصرية .html" id="visualFeedLink">معرض الصور</a></li>
+        </ul>
+        <div class="logo" onclick="window.location.href='#'">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\All_In_One__2_-removebg-preview.png" alt="شعار الموقع" class="logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="97 نحن .html" id="aboutLink">من نحن</a></li>
+            <li class="dropdown">
+                <a href="#" id="facilitiesLink">المرافق</a>
+                <div class="dropdown-content">
+                    <a href="7457900.html" id="facilityFields">ملاعب</a>
+                    <a href="Untit9779-1.html" id="facilityClubs">نوادي</a>
+                    <a href="4635787.html" id="facilityHotels">الإقامة في الفنادق</a>
+                    <a href="Untitled-.html" id="facilityRestaurants">المطاعم</a>
+                    <a href="968576-2937632-7.html" id="facilityStore">متجر</a>
+                    <a href="68333333333.html" id="facilityActivities">أنشطة أخرى</a>
+                </div>
+            </li>
+            <li><a href="العرو0-9ض  .html" id="offersLink">العروض</a></li>
+            <li><a href="جد6ول المواعيد  .html" id="scheduleLink">جدول المواعيد</a></li>
+        </ul>
+        <button class="search-btn" onclick="toggleSearch()">🔍</button>
+        <div class="search-container" id="searchBoxContainer">
+            <input type="text" id="searchBox" class="search-box" placeholder="بحث..." onblur="validateSearchInput()">
+        </div>
+    </header>
+
+    <h2 class="clubs-title" id="clubsTitle">النوادي الخاصة بنا</h2>
+
+    <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\arizona-1024x768-1.jpg" alt="نادي 1" class="club-image">
+
+    <div class="club-section">
+        <h2 id="club1Title">نادي سانت أندروز</h2>
+        <p class="short-desc" id="club1Short">نادي مخصص لعشاق الجولف مع مرافق حديثة.</p>
+        <button class="read-more" onclick="toggleMoreInfo('club1More')">اقرأ المزيد</button>
+        <div class="more-info" id="club1More">يُعتبر مهد رياضة الجولف، حيث تأسس منذ أكثر من 600 عام. يُعد واحدًا من أقدم وأشهر نوادي الجولف في العالم، واستضاف العديد من البطولات الكبرى.</div>
+    </div>
+
+    <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\62-152213-sports-tourism-saudi-arabia-5.jpeg" alt="نادي 2" class="club-image">
+
+    <div class="club-section">
+        <h2 id="club2Title">نادي إيميرالد ديونز</h2>
+        <p class="short-desc" id="club2Short">نادي لعشاق الجولف.</p>
+        <button class="read-more" onclick="toggleMoreInfo('club2More')">اقرأ المزيد</button>
+        <div class="more-info" id="club2More">يُعتبر من أفضل النوادي الخاصه في لعبةالجولف الخاصة في البلاد، حيث يوفر تجربة لعب فاخرة ومرافق عالية الجودة و يوفر ملعبًا مميزًا بإطلالات خلابة.</div>
+    </div>
+
+    <button class="side-control" onclick="toggleControls()">⚙️</button>
+    <div class="control-options" id="controlOptions">
+        <button onclick="zoomIn()" id="zoomInBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\plus-removebg-preview.png" alt="تكبير"> تكبير
+        </button>
+        <button onclick="zoomOut()" id="zoomOutBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\minus-removebg-preview.png" alt="تصغير"> تصغير
+        </button>
+        <button onclick="changeTheme('green')" id="themeGreenBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\image_1024.jpg" alt="أخضر"> أخضر
+        </button>
+        <button onclick="changeTheme('blue')" id="themeBlueBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\21F8AuUHk7L._AC_UF1000,1000_QL80_.jpg" alt="أزرق"> أزرق
+        </button>
+        <button onclick="changeTheme('dark')" id="themeDarkBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\images.jpg" alt="داكن"> داكن
+        </button>
+        <button onclick="changeTheme('silver')" id="themeSilverBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\45483_5.webp" alt="رمادي"> رمادي
+        </button>
+        <button onclick="changeTheme('white')" id="themeWhiteBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\WWCP-1.jpg" alt="أبيض"> أبيض
+        </button>
+        <button onclick="changeTheme('blue-dark')" id="themeBlueDarkBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\075674ab13515696.jpg" alt="كحلي"> كحلي
+        </button>
+        <button onclick="googleSearch()" id="googleSearchBtn">
+            <span>G</span> بحث Google
+        </button>
+        <input type="text" id="googleSearchInput" class="google-search-box" placeholder="اكتب هنا للبحث في Google...">
+    </div>
+
+    <script>
+        let zoomLevel = 1;
+
+        const translations = {
+            ar: {
+                newsContent: "أخبار هول ان ون: عروض جديدة متاحة اليوم! | احجز الآن للحصول على خصم 20% | فعاليات رياضية قادمة",
+                contactLink: "اتصل بنا",
+                accountLink: "حسابي",
+                visualFeedLink: "معرض الصور",
+                aboutLink: "من نحن",
+                facilitiesLink: "المرافق",
+                offersLink: "العروض",
+                scheduleLink: "جدول المواعيد",
+                clubsTitle: "النوادي الخاصة بنا", // إضافة ترجمة العنوان
+                club1Title: "نادي سانت أندروز",
+                club1Short: "نادي مخصص لعشاق الجولف مع مرافق حديثة.",
+                club1More: "يُعتبر مهد رياضة الجولف، حيث تأسس منذ أكثر من 600 عام. يُعد واحدًا من أقدم وأشهر نوادي الجولف في العالم، واستضاف العديد من البطولات الكبرى.",
+                club2Title: "نادي إيميرالد ديونز",
+                club2Short: "نادي لعشاق الجولف.",
+                club2More: "يُعتبر من أفضل النوادي الخاصه في لعبةالجولف الخاصة في البلاد، حيث يوفر تجربة لعب فاخرة ومرافق عالية الجودة و يوفر ملعبًا مميزًا بإطلالات خلابة.",
+                readMore: "اقرأ المزيد",
+                zoomInBtn: "تكبير",
+                zoomOutBtn: "تصغير",
+                themeGreenBtn: "أخضر",
+                themeBlueBtn: "أزرق",
+                themeDarkBtn: "داكن",
+                themeSilverBtn: "رمادي",
+                themeWhiteBtn: "أبيض",
+                themeBlueDarkBtn: "كحلي",
+                googleSearchBtn: "بحث Google",
+                googleSearchPlaceholder: "اكتب هنا للبحث في Google...",
+                searchPlaceholder: "بحث..."
+            },
+            en: {
+                newsContent: "All In One News: New offers available today! | Book now for a 20% discount | Upcoming sports events",
+                contactLink: "Contact Us",
+                accountLink: "My Account",
+                visualFeedLink: "Photo Gallery",
+                aboutLink: "About Us",
+                facilitiesLink: "Facilities",
+                offersLink: "Offers",
+                scheduleLink: "Schedule",
+                clubsTitle: "Our Clubs", // إضافة ترجمة العنوان
+                club1Title: "St Andrews Club",
+                club1Short: "A club dedicated to golf enthusiasts with modern facilities.",
+                club1More: "Considered the birthplace of golf, established over 600 years ago. It is one of the oldest and most famous golf clubs in the world, hosting numerous major championships.",
+                club2Title: "Emerald Dunes Club",
+                club2Short: "A club offering a variety of sports, including golf.",
+                club2More: "Regarded as one of the best private golf clubs in the country, providing a luxurious playing experience with high-quality facilities and stunning views.",
+                readMore: "Read More",
+                zoomInBtn: "Zoom In",
+                zoomOutBtn: "Zoom Out",
+                themeGreenBtn: "Green",
+                themeBlueBtn: "Blue",
+                themeDarkBtn: "Dark",
+                themeSilverBtn: "Silver",
+                themeWhiteBtn: "White",
+                themeBlueDarkBtn: "Navy Blue",
+                googleSearchBtn: "Google Search",
+                googleSearchPlaceholder: "Type here to search on Google...",
+                searchPlaceholder: "Search..."
+            },
+            pt: {
+                newsContent: "Notícias All In One: Novas ofertas disponíveis hoje! | Reserve agora para um desconto de 20% | Eventos esportivos futuros",
+                contactLink: "Contate-nos",
+                accountLink: "Minha Conta",
+                visualFeedLink: "Galeria de Fotos",
+                aboutLink: "Sobre Nós",
+                facilitiesLink: "Instalações",
+                offersLink: "Ofertas",
+                scheduleLink: "Cronograma",
+                clubsTitle: "Nossos Clubes", // إضافة ترجمة العنوان
+                club1Title: "Clube de St Andrews",
+                club1Short: "Um clube dedicado aos entusiastas do golfe com instalações modernas.",
+                club1More: "Considerado o berço do golfe, fundado há mais de 600 anos. É um dos clubes de golfe mais antigos e famosos do mundo, tendo recebido numerosos campeonatos importantes.",
+                club2Title: "Clube Emerald Dunes",
+                club2Short: "Um clube que oferece uma variedade de esportes, incluindo golfe.",
+                club2More: "Considerado um dos melhores clubes de golfe privados do país, oferece uma experiência de jogo luxuosa com instalações de alta qualidade e vistas deslumbrantes.",
+                readMore: "Leia Mais",
+                zoomInBtn: "Aumentar Zoom",
+                zoomOutBtn: "Diminuir Zoom",
+                themeGreenBtn: "Verde",
+                themeBlueBtn: "Azul",
+                themeDarkBtn: "Escuro",
+                themeSilverBtn: "Prata",
+                themeWhiteBtn: "Branco",
+                themeBlueDarkBtn: "Azul Escuro",
+                googleSearchBtn: "Pesquisa Google",
+                googleSearchPlaceholder: "Digite aqui para pesquisar no Google...",
+                searchPlaceholder: "Pesquisar..."
+            }
+        };
+
+        function toggleControls() {
+            document.getElementById('controlOptions').classList.toggle('active');
+        }
+
+        function zoomIn() {
+            if (zoomLevel < 2) {
+                zoomLevel += 0.1;
+                document.body.style.transform = `scale(${zoomLevel})`;
+                document.body.style.transformOrigin = 'top center';
+                document.body.style.width = `${100 / zoomLevel}%`;
+            }
+        }
+
+        function zoomOut() {
+            if (zoomLevel > 1) {
+                zoomLevel -= 0.1;
+                document.body.style.transform = `scale(${zoomLevel})`;
+                document.body.style.transformOrigin = 'top center';
+                document.body.style.width = `${100 / zoomLevel}%`;
+            }
+        }
+
+        function changeTheme(theme) {
+            let navbarColor, newsBackgroundColor, textColor;
+            switch (theme) {
+                case 'green':
+                    navbarColor = '#1A5C1A';
+                    newsBackgroundColor = 'rgba(255, 255, 255, 0.9)';
+                    textColor = '#228B22';
+                    break;
+                case 'blue':
+                    navbarColor = '#1E90FF';
+                    newsBackgroundColor = 'rgba(230, 240, 255, 0.9)';
+                    textColor = '#1E90FF';
+                    break;
+                case 'dark':
+                    navbarColor = '#1C2526';
+                    newsBackgroundColor = 'rgba(51, 51, 51, 0.9)';
+                    textColor = '#FFF';
+                    break;
+                case 'silver':
+                    navbarColor = '#A9A9A9';
+                    newsBackgroundColor = 'rgba(245, 245, 245, 0.9)';
+                    textColor = '#666';
+                    break;
+                case 'white':
+                    navbarColor = '#F5F5F5';
+                    newsBackgroundColor = 'rgba(240, 240, 240, 0.9)';
+                    textColor = '#333';
+                    break;
+                case 'blue-dark':
+                    navbarColor = '#00008B';
+                    newsBackgroundColor = 'rgba(25, 25, 112, 0.9)';
+                    textColor = '#FFF';
+                    break;
+            }
+            // تغيير لون الشريطين ولون النصوص مع تصغير الـ navbar
+            const navbar = document.querySelector('.navbar');
+            navbar.classList.remove('small'); // إزالة الـ class أولاً لضمان التحديث
+            navbar.classList.add('small'); // إضافة الـ class لتصغير الـ navbar
+            navbar.style.backgroundColor = navbarColor;
+            navbar.style.color = textColor;
+            document.querySelector('.news-ticker').style.backgroundColor = newsBackgroundColor;
+            document.querySelector('.news-ticker').style.color = textColor;
+            document.querySelector('.news-content').style.color = textColor;
+            document.body.style.color = textColor;
+            document.querySelector('.clubs-title').style.color = textColor; // تغيير لون العنوان
+            document.querySelectorAll('.club-section').forEach(section => {
+                section.style.color = textColor; // تغيير لون النصوص داخل الأقسام
+            });
+            document.querySelectorAll('.club-section h2').forEach(h2 => {
+                h2.style.color = textColor; // تغيير لون العناوين
+            });
+            document.querySelectorAll('.club-section .short-desc').forEach(desc => {
+                desc.style.color = textColor; // تغيير لون الوصف القصير
+            });
+            document.querySelectorAll('.club-section .more-info').forEach(info => {
+                info.style.color = textColor; // تغيير لون المعلومات الإضافية
+            });
+            document.querySelectorAll('.read-more').forEach(button => {
+                button.style.color = '#FFFFFF'; // لون نصوص أزرار "اقرأ المزيد" يبقى أبيض
+                button.style.backgroundColor = navbarColor; // خلفية أزرار "اقرأ المزيد" تتغير مع الشريط
+            });
+            document.querySelector('.search-btn').style.color = textColor; // لون زر البحث
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.style.color = textColor; // لون الروابط
+            });
+            document.querySelector('.language-dropdown').style.color = textColor; // لون قائمة اللغات
+            document.querySelectorAll('.language-options a').forEach(link => {
+                link.style.color = textColor; // لون خيارات اللغة
+            });
+        }
+
+        function toggleMoreInfo(id) {
+            const moreInfo = document.getElementById(id);
+            moreInfo.style.display = moreInfo.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function googleSearch() {
+            const query = document.getElementById('googleSearchInput').value;
+            if (query.trim() !== '') {
+                window.open(`https://www.google.com/search?q=${encodeURIComponent(query)}`, '_blank');
+            } else {
+                alert('يرجى إدخال كلمات للبحث');
+            }
+        }
+
+        function toggleSearch() {
+            const searchContainer = document.getElementById('searchBoxContainer');
+            searchContainer.style.display = searchContainer.style.display === 'block' ? 'none' : 'block';
+            document.getElementById('searchBox').focus();
+        }
+
+        function validateSearchInput() {
+            const searchInput = document.getElementById("searchBox");
+            if (searchInput) {
+                const value = searchInput.value.trim();
+                if (!value.includes("جولف") && document.documentElement.lang === "ar") {
+                    alert("الرجاء إدخال كلمات متعلقة بالجولف.");
+                } else if (!value.toLowerCase().includes("golf") && document.documentElement.lang === "en") {
+                    alert("Please enter golf-related terms.");
+                } else if (!value.toLowerCase().includes("golfe") && document.documentElement.lang === "pt") {
+                    alert("Por favor, insira termos relacionados a golfe.");
+                } else {
+                    window.location.href = `search.html?q=${encodeURIComponent(searchInput.value)}`;
+                }
+            } else {
+                console.error("Search box not found.");
+            }
+        }
+
+        function changeLanguage(lang) {
+            const trans = translations[lang];
+            document.getElementById('newsContent').textContent = trans.newsContent;
+            document.getElementById('contactLink').textContent = trans.contactLink;
+            document.getElementById('accountLink').textContent = trans.accountLink;
+            document.getElementById('visualFeedLink').textContent = trans.visualFeedLink;
+            document.getElementById('aboutLink').textContent = trans.aboutLink;
+            document.getElementById('facilitiesLink').textContent = trans.facilitiesLink;
+            document.getElementById('offersLink').textContent = trans.offersLink;
+            document.getElementById('scheduleLink').textContent = trans.scheduleLink;
+            document.getElementById('clubsTitle').textContent = trans.clubsTitle; // تحديث نص العنوان
+            document.getElementById('club1Title').textContent = trans.club1Title;
+            document.getElementById('club1Short').textContent = trans.club1Short;
+            document.getElementById('club1More').textContent = trans.club1More;
+            document.getElementById('club2Title').textContent = trans.club2Title;
+            document.getElementById('club2Short').textContent = trans.club2Short;
+            document.getElementById('club2More').textContent = trans.club2More;
+            document.querySelectorAll('.read-more').forEach(button => {
+                button.textContent = trans.readMore;
+            });
+            document.getElementById('zoomInBtn').childNodes[2].textContent = trans.zoomInBtn;
+            document.getElementById('zoomOutBtn').childNodes[2].textContent = trans.zoomOutBtn;
+            document.getElementById('themeGreenBtn').childNodes[2].textContent = trans.themeGreenBtn;
+            document.getElementById('themeBlueBtn').childNodes[2].textContent = trans.themeBlueBtn;
+            document.getElementById('themeDarkBtn').childNodes[2].textContent = trans.themeDarkBtn;
+            document.getElementById('themeSilverBtn').childNodes[2].textContent = trans.themeSilverBtn;
+            document.getElementById('themeWhiteBtn').childNodes[2].textContent = trans.themeWhiteBtn;
+            document.getElementById('themeBlueDarkBtn').childNodes[2].textContent = trans.themeBlueDarkBtn;
+            document.getElementById('googleSearchBtn').childNodes[1].textContent = trans.googleSearchBtn;
+            document.getElementById('googleSearchInput').placeholder = trans.googleSearchPlaceholder;
+            document.getElementById('searchBox').placeholder = trans.searchPlaceholder;
+        }
+    </script>
+</body>
+</html>

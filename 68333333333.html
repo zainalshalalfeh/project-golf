@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="c:\Users\DELL\OneDrive\سطح المكتب\my project\All_In_One__3_-removebg-preview.png" type="image/png">
+    <title>All In One - الانشطه الاخرى المتوفره لدينا</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            color: #fff; /* اللون الافتراضي للنصوص */
+            direction: rtl;
+            font-size: 16px;
+            transition: background-color 0.5s ease, color 0.5s ease;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background-color: #1A5C1A; /* اللون الافتراضي لشريط التنقل */
+            color: #fff;
+            text-align: center;
+            line-height: 50px;
+            z-index: 1000;
+            direction: rtl !important; /* اتجاه ثابت دائم لشريط التنقل */
+            transition: background-color 0.5s ease, color 0.5s ease, height 0.5s ease; /* إضافة انتقال للارتفاع */
+        }
+
+        .navbar.small {
+            height: 30px; /* الارتفاع عند تصغيره */
+            line-height: 30px; /* تحديث خط النص مع الارتفاع */
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #1A5C1A, #98FB98);
+            padding: 8px 15px;
+            position: fixed;
+            width: 100%;
+            top: 50px;
+            z-index: 1000;
+            box-sizing: border-box;
+            transition: background 0.5s ease;
+            direction: rtl; /* اتجاه ثابت لـ header */
+        }
+
+        .logo {
+            flex-grow: 1;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .logo img {
+            height: 80px;
+            transition: transform 0.5s ease, filter 0.5s ease;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.7));
+        }
+
+        .logo:hover img {
+            transform: scale(1.2) rotate(360deg);
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 1));
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            padding: 5px 15px;
+            margin: 0;
+            flex-grow: 2;
+            justify-content: space-evenly;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(152, 251, 152, 0.1));
+            border-radius: 20px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+            transition: background 0.5s ease;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 8px 20px;
+            transition: all 0.4s ease;
+            border-radius: 20px;
+            display: block;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-links a:hover {
+            color: #FFD700;
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #FFD700;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 70%;
+        }
+
+        .news-ticker {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9); /* اللون الافتراضي لشريط الأخبار */
+            color: #1A5C1A; /* اللون الافتراضي لنصوص شريط الأخبار */
+            font-size: 20px;
+            font-weight: bold;
+            padding: 15px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            z-index: 1001;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        .news-content {
+            display: inline-block;
+            white-space: nowrap;
+            animation: scrollNews 20s linear infinite;
+            padding: 0 20px;
+            transition: color 0.5s ease;
+        }
+
+        @keyframes scrollNews {
+            from { transform: translateX(100%); }
+            to { transform: translateX(-100%); }
+        }
+
+        .content-wrapper {
+            position: relative;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            margin-top: 150px;
+        }
+
+        .contact-info-section {
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 2px solid #1A5C1A;
+            padding: 20px;
+            text-align: center;
+            color: #1A5C1A;
+            margin-bottom: 60px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-top: 400px;
+            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVQYV2NgAAIAAAUAAarVyFEAAAAASUVORK5CYII=');
+        }
+
+        .contact-info-section .contact-items {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 10px;
+        }
+
+        .contact-info-section .contact-item {
+            text-align: center;
+            width: 180px;
+            padding: 15px;
+            border: 1px solid #1A5C1A;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            font-size: 14px;
+            color: #1A5C1A;
+        }
+
+        .contact-info-section .contact-item a {
+            color: #1A5C1A;
+            text-decoration: none;
+            display: block;
+        }
+
+        .contact-info-section .contact-item a span {
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .contact-info-section .contact-item a span.email {
+            color: #FF0000;
+            font-size: 1rem;
+        }
+
+        .contact-info-section .contact-item img {
+            width: 40px;
+            height: 40px;
+            margin-top: 10px;
+        }
+
+        .white-section {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px 20px;
+            width: 100%;
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+
+        .intro-section {
+            position: relative;
+            height: 70vh;
+            background: linear-gradient(to right, rgba(0, 51, 51, 0.7) 50%, transparent 50%), url('https://images.unsplash.com/photo-1590658316640-7e1c3c0b2e2e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            margin-bottom: 60px;
+            text-align: center;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding-right: 50%;
+        }
+
+        .intro-logo {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 150px;
+            z-index: 2;
+        }
+
+        .intro-logo img {
+            width: 100%;
+            height: auto;
+        }
+
+        .intro-section .text {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+            text-align: center;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        .intro-section .text .question {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            color: #fff;
+        }
+
+        .intro-section .text .title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 40px;
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .intro-section .form {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .intro-section .form .input-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .intro-section .form input[type="text"],
+        .intro-section .form input[type="email"],
+        .intro-section .form input[type="tel"] {
+            background: #fff;
+            border: 2px solid #fff;
+            width: 250px;
+            height: 50px;
+            padding: 10px;
+            font-size: 1.2rem;
+            color: #000;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .intro-section .form textarea {
+            background: #fff;
+            border: 2px solid #fff;
+            width: 530px;
+            height: 100px;
+            padding: 10px;
+            font-size: 1.2rem;
+            color: #000;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            resize: none;
+            text-align: center;
+        }
+
+        .intro-section .form button {
+            background: #fff;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1.2rem;
+            color: #bac7ba;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            margin-top: 0px;
+            visibility: visible;
+        }
+
+        .intro-section .form button:hover {
+            background: #1A5C1A;
+            color: #fff;
+            transform: translateY(-5px);
+        }
+
+        .intro-section .form button:focus {
+            outline: none;
+            box-shadow: 0 0 5px rgba(26, 92, 26, 0.8);
+            transform: translateY(-5px);
+        }
+
+        .message {
+            display: none;
+            font-size: 1.5rem;
+            color: #fff;
+            margin-top: 20px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .map-title {
+            font-size: 2rem;
+            color: #1A5C1A;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .map-section {
+            margin-top: 60px;
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .map-section iframe {
+            width: 100%;
+            height: 400px;
+            border: 0;
+        }
+
+        .side-control {
+            position: fixed;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            background: #98FB98;
+            color: #1A5C1A;
+            border: 2px solid #1A5C1A;
+            padding: 15px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            z-index: 1002;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .side-control:hover {
+            background: #fff;
+            transform: translateY(-50%) scale(1.2);
+        }
+
+        .control-options {
+            display: none;
+            position: fixed;
+            top: 50%;
+            right: 60px;
+            transform: translateY(-50%);
+            background: rgba(26, 92, 26, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1002;
+            flex-direction: column;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .control-options.active {
+            display: flex;
+        }
+
+        .control-options button {
+            background: #fff;
+            color: #1A5C1A;
+            padding: 10px 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .control-options button img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .control-options button:hover {
+            background: #98FB98;
+            transform: scale(1.05);
+        }
+
+        .control-options button span {
+            font-weight: bold;
+            font-size: 20px;
+            color: #1A5C1A;
+        }
+
+        .google-search-box {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            background: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .google-search-box:focus {
+            background: #f0f0f0;
+        }
+
+        .search-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #1A5C1A;
+            cursor: pointer;
+            padding: 0;
+            transition: transform 0.3s ease, color 0.5s ease;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.2);
+            color: #98FB98;
+        }
+
+        .search-container {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(26, 92, 26, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            z-index: 1001;
+            animation: popUp 0.3s ease-in-out;
+            transition: background 0.5s ease;
+        }
+
+        @keyframes popUp {
+            from { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        .search-box {
+            width: 300px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            outline: none;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: width 0.3s ease, background 0.5s ease;
+        }
+
+        .search-box:focus {
+            width: 350px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .language-dropdown {
+            background-color: #1A5C1A;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 30px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .language-dropdown:hover {
+            background-color: #98FB98;
+            transform: scale(1.1);
+        }
+
+        .language-options {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #1A5C1A;
+            padding: 10px;
+            border-radius: 10px;
+            width: 150px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: background 0.5s ease;
+        }
+
+        .language-dropdown:hover .language-options {
+            display: block;
+        }
+
+        .language-options a {
+            color: #fff;
+            text-decoration: none;
+            display: block;
+            padding: 8px 0;
+            transition: all 0.3s ease;
+        }
+
+        .language-options a:hover {
+            background-color: #98FB98;
+            border-radius: 5px;
+            transform: translateX(-5px);
+        }
+
+        .nav-links .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .nav-links .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #1A5C1A;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        .nav-links .dropdown-content a {
+            color: #fff;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .nav-links .dropdown-content a:hover {
+            background-color: #98FB98;
+        }
+
+        .nav-links .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .image-container {
+            width: 100%;
+            padding: 20px;
+            margin-top: 0px;
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        .image-box {
+            display: flex;
+            align-items: center;
+            width: 80%;
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            gap: 20px;
+        }
+
+        .image-box:nth-child(odd) {
+            flex-direction: row;
+            margin-right: 10%;
+        }
+
+        .image-box:nth-child(even) {
+            flex-direction: row-reverse;
+            margin-left: 10%;
+        }
+
+        .image-box img {
+            width: 500px;
+            height: auto;
+            border-radius: 5px;
+            border: 5px solid #1A5C1A;
+            /* إزالة تأثير التكبير عند التمرير */
+        }
+
+        .image-box p {
+            font-size: 1.2rem;
+            color: #333; /* اللون الافتراضي للنصوص داخل الصور */
+            text-align: right;
+            flex: 1;
+            padding: 10px;
+            transition: color 0.5s ease;
+        }
+
+        .activities-title {
+            font-size: 2.5rem;
+            color: #1A5C1A;
+            font-weight: bold;
+            margin-top: 150px;
+            margin-bottom: 10px;
+            text-align: center;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            transition: color 0.5s ease; /* إضافة انتقال للون */
+        }
+
+        @media only screen and (max-width: 600px) {
+            .image-box {
+                flex-direction: column !important;
+                width: 90%;
+                margin: 0 auto !important;
+            }
+
+            .image-box img {
+                width: 100%;
+                max-width: 500px;
+            }
+
+            .image-box p {
+                text-align: center;
+            }
+
+            .activities-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar" id="navbar">شريط التنقل</div>
+    <div class="news-ticker" id="newsTicker">
+        <div class="news-content" id="newsContent">أخبار هول ان ون: عروض جديدة متاحة اليوم! | احجز الآن للحصول على خصم 20% | فعاليات رياضية قادمة</div>
+    </div>
+    <header>
+        <ul class="nav-links">
+            <li>
+                <div class="language-dropdown" id="languageBtn">
+                    🌍
+                    <div class="language-options">
+                        <a href="#" onclick="changeLanguage('ar'); return false;">العربية</a>
+                        <a href="#" onclick="changeLanguage('en'); return false;">English</a>
+                        <a href="#" onclick="changeLanguage('pt'); return false;">Português</a>
+                    </div>
+                </div>
+            </li>
+            <li><a href="يارب .html" id="contactLink">اتصل بنا</a></li>
+            <li><a href="حسابي.html" id="accountLink">حسابي</a></li>
+            <li><a href="ت3غذية بصرية .html" id="visualFeedLink">معرض الصور</a></li>
+        </ul>
+        <div class="logo" onclick="window.location.href='#'">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\All_In_One__2_-removebg-preview.png" alt="شعار الموقع" class="logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="97 نحن .html" id="aboutLink">من نحن</a></li>
+            <li class="dropdown">
+                <a href="#" id="facilitiesLink">المرافق</a>
+                <div class="dropdown-content">
+                    <a href="7457900.html" id="facilityFields">ملاعب</a>
+                    <a href="Untit9779-1.html" id="facilityClubs">نوادي</a>
+                    <a href="4635787.html" id="facilityHotels">الإقامة في الفنادق</a>
+                    <a href="Untitled-.html" id="facilityRestaurants">المطاعم</a>
+                    <a href="968576-2937632-7.html" id="facilityStore">متجر</a>
+                    <a href="68333333333.html" id="facilityActivities">أنشطة أخرى</a>
+                </div>
+            </li>
+            <li><a href="العرو0-9ض  .html" id="offersLink">العروض</a></li>
+            <li><a href="جد6ول المواعيد  .html" id="scheduleLink">جدول المواعيد</a></li>
+        </ul>
+        <button class="search-btn" onclick="toggleSearch()">🔍</button>
+        <div class="search-container" id="searchBoxContainer">
+            <input type="text" id="searchBox" class="search-box" placeholder="بحث..." onblur="validateSearchInput()">
+        </div>
+    </header>
+
+    <h2 class="activities-title" id="activitiesTitle">الأنشطة المتوفرة لدينا</h2>
+
+    <div class="image-container">
+        <div class="image-box">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\th.jpg" alt="نشاط 1">
+            <p id="activity1">توفر ساحتنا بيئة تدريب مثالية لعشاق الجولف من جميع المستويات سواء كنت مبتدئًا تتعلم أساسيات اللعبة أو محترفًا يسعى إلى تحسين مهاراته تتميز الساحة بمساحات واسعة مجهزة بأحدث المعدات مما يتيح لك التدرب في أجواء مريحة حتى بعد غروب الشمس مع الإضاءة القوية والمتوازنة يمكنك التركيز على تحسين دقتك وقوة ضرباتك بكل وضوح كما نوفر مدربين محترفين لمساعدتك في تطوير مهاراتك وتحقيق أفضل أداء ممكن</p>
+        </div>
+        <div class="image-box">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\pngtree-golf-instructions-fit-teacher-happy-photo-image_43367454.jpg" alt="نشاط 2">
+            <p id="activity2">يقدم منتجعنا نشاطات تدريبية للجولف في بيئة مريحة ومجهزة بأحدث التقنيات حيث يمكن للمتدربين من جميع المستويات سواء كانوا مبتدئين أو محترفين تحسين مهاراتهم تحت إشراف مدربين متخصصين ساحة التدريب الواسعة والمضيئة تتيح لك ممارسة اللعبة بشكل مثالي حتى بعد غروب الشمس يركز المدربون على تقديم توجيه شخصي لضمان تقدمك السريع وتحقيق أفضل أداء ممكن مما يجعل كل درس فرصة لتحسين دقتك وتقنياتك في الجولف</p>
+        </div>
+        <div class="image-box">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\Chase-Koepka-gives-Egyptian-youngsters-a-lesson-on-the-Madinaty-Golf-Course-driving-range-1024x699.jpg" alt="نشاط 3">
+            <p id="activity3">يقدم منتجعنا تجربة تدريب رقمي مبتكرة لمحبي الجولف حيث يتم دمج التكنولوجيا الحديثة مع أساليب التدريب التقليدية لتوفير تجربة تعليمية فريدة باستخدام أحدث التطبيقات والمعدات الرقمية يمكن للمتدربين تتبع تقدمهم وتحليل ضرباتهم بشكل دقيق مما يساعد في تحسين أدائهم بسرعة يوفر التدريب الرقمي إمكانية متابعة تمارينك في أي وقت وفي أي مكان مع تقديم ملاحظات وتوجيهات فورية لضمان تحسن مستمر</p>
+        </div>
+        <div class="image-box">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\th (1).jpg" alt="نشاط 4">
+            <p id="activity4">نقدم في منتجعنا خدمة مساعدة حمل أدوات الجولف لتوفير تجربة مريحة وسلسة للاعبين حيث يتولى فريقنا المحترف مسؤولية حمل الأدوات والحقائب مما يتيح لك التركيز الكامل على لعب الجولف والاستمتاع بالتدريب دون أي عناء نوفر لك الراحة والاهتمام بتفاصيل الأدوات الخاصة بك خلال جميع مراحل اللعب مع ضمان تقديم خدمة عالية الجودة وسريعة لتلبية احتياجاتك</p>
+        </div>
+    </div>
+
+    <button class="side-control" onclick="toggleControls()">⚙️</button>
+    <div class="control-options" id="controlOptions">
+        <button onclick="zoomIn()" id="zoomInBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\plus-removebg-preview.png" alt="تكبير"> تكبير
+        </button>
+        <button onclick="zoomOut()" id="zoomOutBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\minus-removebg-preview.png" alt="تصغير"> تصغير
+        </button>
+        <button onclick="changeTheme('green')" id="themeGreenBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\image_1024.jpg" alt="أخضر"> أخضر
+        </button>
+        <button onclick="changeTheme('blue')" id="themeBlueBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\21F8AuUHk7L._AC_UF1000,1000_QL80_.jpg" alt="أزرق"> أزرق
+        </button>
+        <button onclick="changeTheme('dark')" id="themeDarkBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\images.jpg" alt="داكن"> داكن
+        </button>
+        <button onclick="changeTheme('silver')" id="themeSilverBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\45483_5.webp" alt="رمادي"> رمادي
+        </button>
+        <button onclick="changeTheme('white')" id="themeWhiteBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\WWCP-1.jpg" alt="أبيض"> أبيض
+        </button>
+        <button onclick="changeTheme('blue-dark')" id="themeBlueDarkBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\075674ab13515696.jpg" alt="كحلي"> كحلي
+        </button>
+        <button onclick="googleSearch()" id="googleSearchBtn">
+            <span>G</span> بحث Google
+        </button>
+        <input type="text" id="googleSearchInput" class="google-search-box" placeholder="اكتب هنا للبحث في Google...">
+    </div>
+
+    <script>
+        let zoomLevel = 1;
+
+        const translations = {
+            ar: {
+                newsContent: "أخبار هول ان ون: عروض جديدة متاحة اليوم! | احجز الآن للحصول على خصم 20% | فعاليات رياضية قادمة",
+                contactLink: "اتصل بنا",
+                accountLink: "حسابي",
+                visualFeedLink: "معرض الصور",
+                aboutLink: "من نحن",
+                facilitiesLink: "المرافق",
+                offersLink: "العروض",
+                scheduleLink: "جدول المواعيد",
+                activitiesTitle: "الأنشطة المتوفرة لدينا",
+                activity1: "توفر ساحتنا بيئة تدريب مثالية لعشاق الجولف من جميع المستويات سواء كنت مبتدئًا تتعلم أساسيات اللعبة أو محترفًا يسعى إلى تحسين مهاراته تتميز الساحة بمساحات واسعة مجهزة بأحدث المعدات مما يتيح لك التدرب في أجواء مريحة حتى بعد غروب الشمس مع الإضاءة القوية والمتوازنة يمكنك التركيز على تحسين دقتك وقوة ضرباتك بكل وضوح كما نوفر مدربين محترفين لمساعدتك في تطوير مهاراتك وتحقيق أفضل أداء ممكن",
+                activity2: "يقدم منتجعنا نشاطات تدريبية للجولف في بيئة مريحة ومجهزة بأحدث التقنيات حيث يمكن للمتدربين من جميع المستويات سواء كانوا مبتدئين أو محترفين تحسين مهاراتهم تحت إشراف مدربين متخصصين ساحة التدريب الواسعة والمضيئة تتيح لك ممارسة اللعبة بشكل مثالي حتى بعد غروب الشمس يركز المدربون على تقديم توجيه شخصي لضمان تقدمك السريع وتحقيق أفضل أداء ممكن مما يجعل كل درس فرصة لتحسين دقتك وتقنياتك في الجولف",
+                activity3: "يقدم منتجعنا تجربة تدريب رقمي مبتكرة لمحبي الجولف حيث يتم دمج التكنولوجيا الحديثة مع أساليب التدريب التقليدية لتوفير تجربة تعليمية فريدة باستخدام أحدث التطبيقات والمعدات الرقمية يمكن للمتدربين تتبع تقدمهم وتحليل ضرباتهم بشكل دقيق مما يساعد في تحسين أدائهم بسرعة يوفر التدريب الرقمي إمكانية متابعة تمارينك في أي وقت وفي أي مكان مع تقديم ملاحظات وتوجيهات فورية لضمان تحسن مستمر",
+                activity4: "نقدم في منتجعنا خدمة مساعدة حمل أدوات الجولف لتوفير تجربة مريحة وسلسة للاعبين حيث يتولى فريقنا المحترف مسؤولية حمل الأدوات والحقائب مما يتيح لك التركيز الكامل على لعب الجولف والاستمتاع بالتدريب دون أي عناء نوفر لك الراحة والاهتمام بتفاصيل الأدوات الخاصة بك خلال جميع مراحل اللعب مع ضمان تقديم خدمة عالية الجودة وسريعة لتلبية احتياجاتك",
+                zoomInBtn: "تكبير",
+                zoomOutBtn: "تصغير",
+                themeGreenBtn: "أخضر",
+                themeBlueBtn: "أزرق",
+                themeDarkBtn: "داكن",
+                themeSilverBtn: "رمادي",
+                themeWhiteBtn: "أبيض",
+                themeBlueDarkBtn: "كحلي",
+                googleSearchBtn: "بحث Google",
+                googleSearchPlaceholder: "اكتب هنا للبحث في Google...",
+                searchPlaceholder: "بحث..."
+            },
+            en: {
+                newsContent: "All In One News: New offers available today! | Book now for a 20% discount | Upcoming sports events",
+                contactLink: "Contact Us",
+                accountLink: "My Account",
+                visualFeedLink: "Photo Gallery",
+                aboutLink: "About Us",
+                facilitiesLink: "Facilities",
+                offersLink: "Offers",
+                scheduleLink: "Schedule",
+                activitiesTitle: "Available Activities",
+                activity1: "Our arena provides an ideal training environment for golf enthusiasts of all levels. Whether you're a beginner learning the basics or a professional aiming to improve your skills, the arena features spacious areas equipped with the latest equipment, allowing you to train comfortably even after sunset with strong, balanced lighting. You can focus on improving your accuracy and swing strength with complete clarity. We also provide professional trainers to help you develop your skills and achieve the best possible performance.",
+                activity2: "Our resort offers golf training activities in a comfortable environment equipped with the latest technology, where trainees of all levels—beginners or professionals—can improve their skills under the supervision of specialized instructors. The spacious, well-lit training arena allows you to practice the game perfectly even after sunset. The trainers focus on providing personalized guidance to ensure rapid progress and the best possible performance, making every lesson an opportunity to enhance your accuracy and golf techniques.",
+                activity3: "Our resort offers an innovative digital training experience for golf enthusiasts, integrating modern technology with traditional training methods to provide a unique learning experience. Using the latest apps and digital equipment, trainees can track their progress and analyze their swings accurately, helping them improve their performance quickly. Digital training offers the flexibility to follow your exercises anytime, anywhere, with instant feedback and guidance to ensure continuous improvement.",
+                activity4: "At our resort, we provide golf equipment carrying assistance to ensure a comfortable and seamless experience for players. Our professional team takes care of carrying your equipment and bags, allowing you to focus entirely on playing golf and enjoying your training without any hassle. We ensure your comfort and attention to your equipment details throughout all stages of play, guaranteeing high-quality, prompt service to meet your needs.",
+                zoomInBtn: "Zoom In",
+                zoomOutBtn: "Zoom Out",
+                themeGreenBtn: "Green",
+                themeBlueBtn: "Blue",
+                themeDarkBtn: "Dark",
+                themeSilverBtn: "Silver",
+                themeWhiteBtn: "White",
+                themeBlueDarkBtn: "Navy Blue",
+                googleSearchBtn: "Google Search",
+                googleSearchPlaceholder: "Type here to search on Google...",
+                searchPlaceholder: "Search..."
+            },
+            pt: {
+                newsContent: "Notícias All In One: Novas ofertas disponíveis hoje! | Reserve agora para um desconto de 20% | Eventos esportivos futuros",
+                contactLink: "Contate-nos",
+                accountLink: "Minha Conta",
+                visualFeedLink: "Galeria de Fotos",
+                aboutLink: "Sobre Nós",
+                facilitiesLink: "Instalações",
+                offersLink: "Ofertas",
+                scheduleLink: "Cronograma",
+                activitiesTitle: "Atividades Disponíveis",
+                activity1: "Nossa arena oferece um ambiente de treinamento ideal para entusiastas do golfe de todos os níveis. Seja você um iniciante aprendendo o básico ou um profissional buscando aprimorar suas habilidades, a arena conta com áreas espaçosas equipadas com os equipamentos mais recentes, permitindo que você treine confortavelmente mesmo após o pôr do sol, com uma iluminação forte e equilibrada. Você pode se concentrar em melhorar sua precisão e força de tacada com total clareza. Também fornecemos treinadores profissionais para ajudar no desenvolvimento de suas habilidades e alcançar o melhor desempenho possível.",
+                activity2: "Nosso resort oferece atividades de treinamento de golfe em um ambiente confortável e equipado com a mais recente tecnologia, onde os trainees de todos os níveis—iniciantes ou profissionais—podem aprimorar suas habilidades sob a supervisão de instrutores especializados. A arena de treinamento espaçosa e bem iluminada permite que você pratique o jogo de forma ideal mesmo após o pôr do sol. Os treinadores se concentram em fornecer orientação personalizada para garantir progresso rápido e o melhor desempenho possível, tornando cada aula uma oportunidade para melhorar sua precisão e técnicas de golfe.",
+                activity3: "Nosso resort oferece uma experiência de treinamento digital inovadora para os amantes do golfe, integrando tecnologia moderna com métodos de treinamento tradicionais para proporcionar uma experiência de aprendizado única. Usando os aplicativos e equipamentos digitais mais recentes, os trainees podem acompanhar seu progresso e analisar suas tacadas com precisão, ajudando a melhorar seu desempenho rapidamente. O treinamento digital oferece a flexibilidade de seguir seus exercícios a qualquer hora e em qualquer lugar, com feedback e orientações instantâneas para garantir uma melhoria contínua.",
+                activity4: "Em nosso resort, oferecemos um serviço de assistência para transporte de equipamentos de golfe, garantindo uma experiência confortável e fluida para os jogadores. Nossa equipe profissional cuida do transporte de seus equipamentos e bolsas, permitindo que você se concentre totalmente em jogar golfe e aproveitar seu treinamento sem qualquer incômodo. Garantimos seu conforto e atenção aos detalhes de seus equipamentos durante todas as etapas do jogo, assegurando um serviço de alta qualidade e rápido para atender às suas necessidades.",
+                zoomInBtn: "Aumentar Zoom",
+                zoomOutBtn: "Diminuir Zoom",
+                themeGreenBtn: "Verde",
+                themeBlueBtn: "Azul",
+                themeDarkBtn: "Escuro",
+                themeSilverBtn: "Prata",
+                themeWhiteBtn: "Branco",
+                themeBlueDarkBtn: "Azul Escuro",
+                googleSearchBtn: "Pesquisa Google",
+                googleSearchPlaceholder: "Digite aqui para pesquisar no Google...",
+                searchPlaceholder: "Pesquisar..."
+            }
+        };
+
+        function toggleControls() {
+            document.getElementById('controlOptions').classList.toggle('active');
+        }
+
+        function zoomIn() {
+            if (zoomLevel < 2) {
+                zoomLevel += 0.1;
+                document.body.style.transform = `scale(${zoomLevel})`;
+                document.body.style.transformOrigin = 'top center';
+                document.body.style.width = `${100 / zoomLevel}%`;
+            }
+        }
+
+        function zoomOut() {
+            if (zoomLevel > 1) {
+                zoomLevel -= 0.1;
+                document.body.style.transform = `scale(${zoomLevel})`;
+                document.body.style.transformOrigin = 'top center';
+                document.body.style.width = `${100 / zoomLevel}%`;
+            }
+        }
+
+        function changeTheme(theme) {
+            let navbarColor, newsBackgroundColor, textColor;
+            switch (theme) {
+                case 'green':
+                    navbarColor = '#1A5C1A';
+                    newsBackgroundColor = 'rgba(255, 255, 255, 0.9)';
+                    textColor = '#228B22';
+                    break;
+                case 'blue':
+                    navbarColor = '#1E90FF';
+                    newsBackgroundColor = 'rgba(230, 240, 255, 0.9)';
+                    textColor = '#1E90FF';
+                    break;
+                case 'dark':
+                    navbarColor = '#1C2526';
+                    newsBackgroundColor = 'rgba(51, 51, 51, 0.9)';
+                    textColor = '#FFF';
+                    break;
+                case 'silver':
+                    navbarColor = '#A9A9A9';
+                    newsBackgroundColor = 'rgba(245, 245, 245, 0.9)';
+                    textColor = '#666';
+                    break;
+                case 'white':
+                    navbarColor = '#F5F5F5';
+                    newsBackgroundColor = 'rgba(240, 240, 240, 0.9)';
+                    textColor = '#333';
+                    break;
+                case 'blue-dark':
+                    navbarColor = '#00008B';
+                    newsBackgroundColor = 'rgba(25, 25, 112, 0.9)';
+                    textColor = '#FFF';
+                    break;
+            }
+            // تغيير لون الشريطين ولون النصوص مع تصغير الـ navbar
+            const navbar = document.querySelector('.navbar');
+            navbar.classList.remove('small'); // إزالة الـ class أولاً لضمان التحديث
+            navbar.classList.add('small'); // إضافة الـ class لتصغير الـ navbar
+            navbar.style.backgroundColor = navbarColor;
+            navbar.style.color = textColor;
+            document.querySelector('.news-ticker').style.backgroundColor = newsBackgroundColor;
+            document.querySelector('.news-ticker').style.color = textColor;
+            document.querySelector('.news-content').style.color = textColor;
+            document.body.style.color = textColor;
+            document.querySelector('.activities-title').style.color = textColor; // تغيير لون عنوان الأنشطة
+            document.querySelectorAll('.image-box p').forEach(p => {
+                p.style.color = textColor; // تغيير لون النصوص داخل الصور
+            });
+            document.querySelector('.search-btn').style.color = textColor; // لون زر البحث
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.style.color = textColor; // لون الروابط
+            });
+            document.querySelector('.language-dropdown').style.color = textColor; // لون قائمة اللغات
+            document.querySelectorAll('.language-options a').forEach(link => {
+                link.style.color = textColor; // لون خيارات اللغة
+            });
+        }
+
+        function googleSearch() {
+            const query = document.getElementById('googleSearchInput').value;
+            if (query.trim() !== '') {
+                window.open(`https://www.google.com/search?q=${encodeURIComponent(query)}`, '_blank');
+            } else {
+                alert('يرجى إدخال كلمات للبحث');
+            }
+        }
+
+        function toggleSearch() {
+            const searchContainer = document.getElementById('searchBoxContainer');
+            searchContainer.style.display = searchContainer.style.display === 'block' ? 'none' : 'block';
+            document.getElementById('searchBox').focus();
+        }
+
+        function validateSearchInput() {
+            const searchInput = document.getElementById("searchBox");
+            if (searchInput) {
+                const value = searchInput.value.trim();
+                if (!value.includes("جولف") && document.documentElement.lang === "ar") {
+                    alert("الرجاء إدخال كلمات متعلقة بالجولف.");
+                } else if (!value.toLowerCase().includes("golf") && document.documentElement.lang === "en") {
+                    alert("Please enter golf-related terms.");
+                } else if (!value.toLowerCase().includes("golfe") && document.documentElement.lang === "pt") {
+                    alert("Por favor, insira termos relacionados a golfe.");
+                } else {
+                    window.location.href = `search.html?q=${encodeURIComponent(searchInput.value)}`;
+                }
+            } else {
+                console.error("Search box not found.");
+            }
+        }
+
+        function changeLanguage(lang) {
+            const trans = translations[lang];
+            document.getElementById('newsContent').textContent = trans.newsContent;
+            document.getElementById('contactLink').textContent = trans.contactLink;
+            document.getElementById('accountLink').textContent = trans.accountLink;
+            document.getElementById('visualFeedLink').textContent = trans.visualFeedLink;
+            document.getElementById('aboutLink').textContent = trans.aboutLink;
+            document.getElementById('facilitiesLink').textContent = trans.facilitiesLink;
+            document.getElementById('offersLink').textContent = trans.offersLink;
+            document.getElementById('scheduleLink').textContent = trans.scheduleLink;
+            document.getElementById('activitiesTitle').textContent = trans.activitiesTitle;
+            document.getElementById('activity1').textContent = trans.activity1;
+            document.getElementById('activity2').textContent = trans.activity2;
+            document.getElementById('activity3').textContent = trans.activity3;
+            document.getElementById('activity4').textContent = trans.activity4;
+            document.getElementById('zoomInBtn').childNodes[2].textContent = trans.zoomInBtn;
+            document.getElementById('zoomOutBtn').childNodes[2].textContent = trans.zoomOutBtn;
+            document.getElementById('themeGreenBtn').childNodes[2].textContent = trans.themeGreenBtn;
+            document.getElementById('themeBlueBtn').childNodes[2].textContent = trans.themeBlueBtn;
+            document.getElementById('themeDarkBtn').childNodes[2].textContent = trans.themeDarkBtn;
+            document.getElementById('themeSilverBtn').childNodes[2].textContent = trans.themeSilverBtn;
+            document.getElementById('themeWhiteBtn').childNodes[2].textContent = trans.themeWhiteBtn;
+            document.getElementById('themeBlueDarkBtn').childNodes[2].textContent = trans.themeBlueDarkBtn;
+            document.getElementById('googleSearchBtn').childNodes[1].textContent = trans.googleSearchBtn;
+            document.getElementById('googleSearchInput').placeholder = trans.googleSearchPlaceholder;
+            document.getElementById('searchBox').placeholder = trans.searchPlaceholder;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="c:\Users\DELL\OneDrive\سطح المكتب\my project\All_In_One__3_-removebg-preview.png" type="image/png">
+    <title>All In One -الماعم والمقاهي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            height: 100vh;
+            line-height: 1.6;
+            color: #fff;
+            direction: rtl;
+            font-size: 16px;
+            transition: background-color 0.5s ease;
+            overflow-x: hidden;
+            text-align: center;
+            background-color: #f4f4f4;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background-color: #1A5C1A;
+            color: #fff;
+            text-align: center;
+            line-height: 50px;
+            z-index: 1000;
+            transition: background-color 0.5s ease;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #1A5C1A, #98FB98);
+            padding: 8px 15px;
+            position: fixed;
+            width: 100%;
+            top: 50px;
+            z-index: 1000;
+            box-sizing: border-box;
+            transition: background 0.5s ease;
+        }
+
+        .logo {
+            flex-grow: 1;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .logo img {
+            height: 80px;
+            transition: transform 0.5s ease, filter 0.5s ease;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.7));
+        }
+
+        .logo:hover img {
+            transform: scale(1.2) rotate(360deg);
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 1));
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            padding: 5px 15px;
+            margin: 0;
+            flex-grow: 2;
+            justify-content: space-evenly;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(152, 251, 152, 0.1));
+            border-radius: 20px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+            transition: background 0.5s ease;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 8px 20px;
+            transition: all 0.4s ease;
+            border-radius: 20px;
+            display: block;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-links a:hover {
+            color: #FFD700;
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #FFD700;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 70%;
+        }
+
+        .news-ticker {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            color: #1A5C1A;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 15px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            z-index: 1001;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        .news-content {
+            display: inline-block;
+            white-space: nowrap;
+            animation: scrollNews 20s linear infinite;
+            padding: 0 20px;
+            transition: color 0.5s ease;
+        }
+
+        @keyframes scrollNews {
+            from { transform: translateX(100%); }
+            to { transform: translateX(-100%); }
+        }
+
+        .content-wrapper {
+            margin-top: 350px; /* زيادة المسافة البيضاء إلى 350px */
+            width: 100%;
+            height: calc(100vh - 350px); /* تحديث الحساب بناءً على المسافة الجديدة */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 20px 0;
+            width: 100%;
+        }
+
+        .image-box {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 45%;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 250px; /* الحجم المعدل مسبقًا */
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .image-box button {
+            margin-top: 10px;
+            padding: 8px 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .image-box button:hover {
+            background-color: #0056b3;
+        }
+
+        .audio-controls {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .audio-controls button {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .audio-controls .pause-btn {
+            background-color: #28a745;
+        }
+
+        .audio-controls .pause-btn:hover {
+            background-color: #218838;
+        }
+
+        .audio-controls .speed-up-btn {
+            background-color: #218838;
+        }
+
+        .audio-controls .speed-up-btn:hover {
+            background-color: #218838;
+        }
+
+        .audio-controls .slow-down-btn {
+            background-color: #218838;
+        }
+
+        .audio-controls .slow-down-btn:hover {
+            background-color: #218838;
+        }
+
+        .side-control {
+            position: fixed;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            background: #98FB98;
+            color: #1A5C1A;
+            border: 2px solid #1A5C1A;
+            padding: 15px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            z-index: 1002;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .side-control:hover {
+            background: #fff;
+            transform: translateY(-50%) scale(1.2);
+        }
+
+        .control-options {
+            display: none;
+            position: fixed;
+            top: 50%;
+            right: 60px;
+            transform: translateY(-50%);
+            background: rgba(26, 92, 26, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1002;
+            flex-direction: column;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .control-options.active {
+            display: flex;
+        }
+
+        .control-options button {
+            background: #fff;
+            color: #1A5C1A;
+            padding: 10px 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .control-options button img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .control-options button:hover {
+            background: #98FB98;
+            transform: scale(1.05);
+        }
+
+        .control-options button span {
+            font-weight: bold;
+            font-size: 20px;
+            color: #1A5C1A;
+        }
+
+        .google-search-box {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            background: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .google-search-box:focus {
+            background: #f0f0f0;
+        }
+
+        .search-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #1A5C1A;
+            cursor: pointer;
+            padding: 0;
+            transition: transform 0.3s ease, color 0.5s ease;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.2);
+            color: #98FB98;
+        }
+
+        .search-container {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(26, 92, 26, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            z-index: 1001;
+            animation: popUp 0.3s ease-in-out;
+            transition: background 0.5s ease;
+        }
+
+        @keyframes popUp {
+            from { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        .search-box {
+            width: 300px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            outline: none;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: width 0.3s ease, background 0.5s ease;
+        }
+
+        .search-box:focus {
+            width: 350px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .language-dropdown {
+            background-color: #1A5C1A;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 30px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .language-dropdown:hover {
+            background-color: #98FB98;
+            transform: scale(1.1);
+        }
+
+        .language-options {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #1A5C1A;
+            padding: 10px;
+            border-radius: 10px;
+            width: 150px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: background 0.5s ease;
+        }
+
+        .language-dropdown:hover .language-options {
+            display: block;
+        }
+
+        .language-options a {
+            color: #fff;
+            text-decoration: none;
+            display: block;
+            padding: 8px 0;
+            transition: all 0.3s ease;
+        }
+
+        .language-options a:hover {
+            background-color: #98FB98;
+            border-radius: 5px;
+            transform: translateX(-5px);
+        }
+
+        .nav-links .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .nav-links .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #1A5C1A;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        .nav-links .dropdown-content a {
+            color: #fff;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .nav-links .dropdown-content a:hover {
+            background-color: #98FB98;
+        }
+
+        .nav-links .dropdown:hover .dropdown-content {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar" id="navbar">شريط الأخبار</div>
+    <div class="news-ticker" id="newsTicker">
+        <div class="news-content" id="newsContent">أخبار هول ان ون: عروض جديدة متاحة اليوم! | احجز الآن للحصول على خصم 20% | فعاليات رياضية قادمة</div>
+    </div>
+    <header>
+        <ul class="nav-links">
+            <li>
+                <div class="language-dropdown" id="languageBtn">
+                    🌍
+                    <div class="language-options">
+                        <a href="#" onclick="changeLanguage('ar'); return false;">العربية</a>
+                        <a href="#" onclick="changeLanguage('en'); return false;">English</a>
+                        <a href="#" onclick="changeLanguage('pt'); return false;">Português</a>
+                    </div>
+                </div>
+            </li>
+            <li><a href="يارب .html" id="contactLink">اتصل بنا</a></li>
+            <li><a href="حسابي.html" id="accountLink">حسابي</a></li>
+            <li><a href="ت3غذية بصرية .html" id="visualFeedLink">معرض الصور</a></li>
+        </ul>
+        <div class="logo" onclick="window.location.href='#'">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\All_In_One__2_-removebg-preview.png" alt="شعار الموقع" class="logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="97 نحن .html" id="aboutLink">من نحن</a></li>
+            <li class="dropdown">
+                <a href="#" id="facilitiesLink">المرافق</a>
+                <div class="dropdown-content">
+                    <a href="7457900.html" id="facilityFields">ملاعب</a>
+                    <a href="Untit9779-1.html" id="facilityClubs">نوادي</a>
+                    <a href="4635787.html" id="facilityHotels">الإقامة في الفنادق</a>
+                    <a href="Untitled-.html" id="facilityRestaurants">المطاعم</a>
+                    <a href="968576-2937632-7.html" id="facilityStore">متجر</a>
+                    <a href="68333333333.html" id="facilityActivities">أنشطة أخرى</a>
+                </div>
+            </li>
+            <li><a href="العرو0-9ض  .html" id="offersLink">العروض</a></li>
+            <li><a href="جد6ول المواعيد  .html" id="scheduleLink">جدول المواعيد</a></li>
+        </ul>
+        <button class="search-btn" onclick="toggleSearch()">🔍</button>
+        <div class="search-container" id="searchBoxContainer">
+            <input type="text" id="searchBox" class="search-box" placeholder="بحث..." onblur="validateSearchInput()">
+        </div>
+    </header>
+
+    <button class="side-control" onclick="toggleControls()">⚙️</button>
+    <div class="control-options" id="controlOptions">
+        <button onclick="zoomIn()">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\plus-removebg-preview.png" alt="تكبير"> تكبير
+        </button>
+        <button onclick="zoomOut()">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\minus-removebg-preview.png" alt="تصغير"> تصغير
+        </button>
+        <button onclick="changeTheme('green')">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\image_1024.jpg" alt="أخضر"> أخضر
+        </button>
+        <button onclick="changeTheme('blue')">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\21F8AuUHk7L._AC_UF1000,1000_QL80_.jpg" alt="أزرق"> أزرق
+        </button>
+        <button onclick="changeTheme('dark')">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\images.jpg" alt="داكن"> داكن
+        </button>
+        <button onclick="changeTheme('silver')">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\45483_5.webp" alt="رمادي"> رمادي
+        </button>
+        <button onclick="changeTheme('white')">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\WWCP-1.jpg" alt="أبيض"> أبيض
+        </button>
+        <button onclick="changeTheme('blue-dark')">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\075674ab13515696.jpg" alt="كحلي"> كحلي
+        </button>
+        <button onclick="googleSearch()">
+            <span>G</span> بحث Google
+        </button>
+        <input type="text" id="googleSearchInput" class="google-search-box" placeholder="اكتب هنا للبحث في Google...">
+    </div>
+    <h1 id="restaurantTitle" style="margin-top: 150px; color: #1A5C1A;">المطاعم والمقاهي الخاصة بنا</h1>
+    <div class="content-wrapper">
+        <div class="image-container">
+            <div class="image-box">
+                <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\IMG_2497-444x296.jpg" alt="صورة 1">
+                <button class="play-btn" onclick="playAudio('audio1')">التعرف على المطعم</button>
+                <audio id="audio1" src="c:\Users\DELL\OneDrive\سطح المكتب\my project\لا فيستا لاونج استمت.m4a"></audio>
+                <div class="audio-controls">
+                    <button class="pause-btn" onclick="pauseAudio('audio1')">إيقاف</button>
+                    <button class="speed-up-btn" onclick="speedUp('audio1')">تسريع</button>
+                    <button class="slow-down-btn" onclick="slowDown('audio1')">تبطيء</button>
+                </div>
+            </div>
+            <div class="image-box">
+                <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\Untitled-1-1-444x296.jpg" alt="صورة 2">
+                <button class="play-btn" onclick="playAudio('audio2')">التعرف على المطعم</button>
+                <audio id="audio2" src="c:\Users\DELL\OneDrive\سطح المكتب\my project\مطعم السيليكا يقع مط.m4a"></audio>
+                <div class="audio-controls">
+                    <button class="pause-btn" onclick="pauseAudio('audio2')">إيقاف</button>
+                    <button class="speed-up-btn" onclick="speedUp('audio2')">تسريع</button>
+                    <button class="slow-down-btn" onclick="slowDown('audio2')">تبطيء</button>
+                </div>
+            </div>
+        </div>
+        <div class="image-container" style="margin-top: 40px;">
+            <div class="image-box">
+                <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\M7I9832-scaled.jpg" alt="صورة 3">
+                <button class="play-btn" onclick="playAudio('audio3')">التعرف على المطعم</button>
+                <audio id="audio3" src="c:\Users\DELL\OneDrive\سطح المكتب\my project\مطعم ماما جايا يقع م.m4a"></audio>
+                <div class="audio-controls">
+                    <button class="pause-btn" onclick="pauseAudio('audio3')">إيقاف</button>
+                    <button class="speed-up-btn" onclick="speedUp('audio3')">تسريع</button>
+                    <button class="slow-down-btn" onclick="slowDown('audio3')">تبطيء</button>
+                </div>
+            </div>
+            <div class="image-box">
+                <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\0-213-444x296.jpg" alt="صورة 4">
+                <button class="play-btn" onclick="playAudio('audio4')">التعرف على المطعم</button>
+                <audio id="audio4" src="c:\Users\DELL\OneDrive\سطح المكتب\my project\ميرشي أفضل الأطباق م.m4a"></audio>
+                <div class="audio-controls">
+                    <button class="pause-btn" onclick="pauseAudio('audio4')">إيقاف</button>
+                    <button class="speed-up-btn" onclick="speedUp('audio4')">تسريع</button>
+                    <button class="slow-down-btn" onclick="slowDown('audio4')">تبطيء</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSearch() {
+            const searchBox = document.getElementById("searchBoxContainer");
+            if (searchBox) searchBox.style.display = searchBox.style.display === "block" ? "none" : "block";
+            else console.error("Search box container not found.");
+        }
+
+        function toggleControls() {
+            const controlOptions = document.getElementById("controlOptions");
+            if (controlOptions) controlOptions.classList.toggle("active");
+            else console.error("Control options not found.");
+        }
+
+        function changeTheme(theme) {
+            const navbar = document.querySelector('.navbar');
+            const header = document.querySelector('header');
+            const newsTicker = document.querySelector('.news-ticker');
+            const pauseButtons = document.getElementsByClassName('pause-btn');
+            const speedUpButtons = document.getElementsByClassName('speed-up-btn');
+            const slowDownButtons = document.getElementsByClassName('slow-down-btn');
+
+            if (!navbar || !header || !newsTicker) {
+                console.error("One or more elements not found.");
+                return;
+            }
+
+            if (theme === "green") {
+                navbar.style.backgroundColor = "#006400";
+                header.style.background = "linear-gradient(135deg, #006400, #98FB98)";
+                newsTicker.style.color = "#006400";
+                for (let btn of pauseButtons) btn.style.backgroundColor = "#006400";
+                for (let btn of speedUpButtons) btn.style.backgroundColor = "#228B22";
+                for (let btn of slowDownButtons) btn.style.backgroundColor = "#228B22";
+            } else if (theme === "blue") {
+                navbar.style.backgroundColor = "#1E90FF";
+                header.style.background = "linear-gradient(135deg, #1E90FF, #87CEEB)";
+                newsTicker.style.color = "#1E90FF";
+                for (let btn of pauseButtons) btn.style.backgroundColor = "#1E90FF";
+                for (let btn of speedUpButtons) btn.style.backgroundColor = "#4169E1";
+                for (let btn of slowDownButtons) btn.style.backgroundColor = "#4169E1";
+            } else if (theme === "dark") {
+                navbar.style.backgroundColor = "#2F4F4F";
+                header.style.background = "linear-gradient(135deg, #2F4F4F, #696969)";
+                newsTicker.style.color = "#2F4F4F";
+                for (let btn of pauseButtons) btn.style.backgroundColor = "#2F4F4F";
+                for (let btn of speedUpButtons) btn.style.backgroundColor = "#483D8B";
+                for (let btn of slowDownButtons) btn.style.backgroundColor = "#483D8B";
+            } else if (theme === "silver") {
+                navbar.style.backgroundColor = "#C0C0C0";
+                header.style.background = "linear-gradient(135deg, #C0C0C0, #D3D3D3)";
+                newsTicker.style.color = "#C0C0C0";
+                for (let btn of pauseButtons) btn.style.backgroundColor = "#C0C0C0";
+                for (let btn of speedUpButtons) btn.style.backgroundColor = "#A9A9A9";
+                for (let btn of slowDownButtons) btn.style.backgroundColor = "#A9A9A9";
+            } else if (theme === "white") {
+                navbar.style.backgroundColor = "#F0F0F0";
+                header.style.background = "linear-gradient(135deg, #F0F0F0, #FFFFFF)";
+                newsTicker.style.color = "#F0F0F0";
+                for (let btn of pauseButtons) btn.style.backgroundColor = "#F0F0F0";
+                for (let btn of speedUpButtons) btn.style.backgroundColor = "#DCDCDC";
+                for (let btn of slowDownButtons) btn.style.backgroundColor = "#DCDCDC";
+            } else if (theme === "blue-dark") {
+                navbar.style.backgroundColor = "#000080";
+                header.style.background = "linear-gradient(135deg, #000080, #483D8B)";
+                newsTicker.style.color = "#000080";
+                for (let btn of pauseButtons) btn.style.backgroundColor = "#000080";
+                for (let btn of speedUpButtons) btn.style.backgroundColor = "#191970";
+                for (let btn of slowDownButtons) btn.style.backgroundColor = "#191970";
+            }
+
+            // إعادة تعيين تأثيرات التمرير
+            for (let btn of pauseButtons) btn.onmouseover = () => btn.style.backgroundColor = getHoverColor(btn.style.backgroundColor);
+            for (let btn of speedUpButtons) btn.onmouseover = () => btn.style.backgroundColor = getHoverColor(btn.style.backgroundColor);
+            for (let btn of slowDownButtons) btn.onmouseover = () => btn.style.backgroundColor = getHoverColor(btn.style.backgroundColor);
+        }
+
+        function getHoverColor(baseColor) {
+            let r = parseInt(baseColor.slice(1, 3), 16);
+            let g = parseInt(baseColor.slice(3, 5), 16);
+            let b = parseInt(baseColor.slice(5, 7), 16);
+            r = Math.max(0, r * 0.8);
+            g = Math.max(0, g * 0.8);
+            b = Math.max(0, b * 0.8);
+            return `#${Math.round(r).toString(16).padStart(2, '0')}${Math.round(g).toString(16).padStart(2, '0')}${Math.round(b).toString(16).padStart(2, '0')}`;
+        }
+
+        function zoomIn() {
+            let zoom = parseFloat(document.body.style.zoom) || 1;
+            document.body.style.zoom = (zoom + 0.1).toString();
+        }
+
+        function zoomOut() {
+            let zoom = parseFloat(document.body.style.zoom) || 1;
+            if (zoom > 0.1) document.body.style.zoom = (zoom - 0.1).toString();
+        }
+
+        function googleSearch() {
+            const input = document.getElementById("googleSearchInput").value;
+            if (input) window.open(`https://www.google.com/search?q=${encodeURIComponent(input)}`, "_blank");
+            else alert("يرجى إدخال كلمة البحث!");
+        }
+
+        function validateSearchInput() {
+            const searchInput = document.getElementById("searchBox");
+            if (searchInput) {
+                const value = searchInput.value;
+                if (!value.includes("جولف") && document.documentElement.lang === "ar") {
+                    alert("الرجاء إدخال كلمات متعلقة بالمطاعم.");
+                }
+            } else {
+                console.error("Search box not found.");
+            }
+        }
+
+        function changeLanguage(lang) {
+            const elements = {
+                navbar: document.getElementById("navbar"),
+                newsContent: document.getElementById("newsContent"),
+                contactLink: document.getElementById("contactLink"),
+                accountLink: document.getElementById("accountLink"),
+                visualFeedLink: document.getElementById("visualFeedLink"),
+                aboutLink: document.getElementById("aboutLink"),
+                facilitiesLink: document.getElementById("facilitiesLink"),
+                offersLink: document.getElementById("offersLink"),
+                scheduleLink: document.getElementById("scheduleLink"),
+                searchBox: document.getElementById("searchBox"),
+                restaurantTitle: document.getElementById("restaurantTitle"),
+                playButtons: document.getElementsByClassName("play-btn"),
+                pauseButtons: document.getElementsByClassName("pause-btn"),
+                speedUpButtons: document.getElementsByClassName("speed-up-btn"),
+                slowDownButtons: document.getElementsByClassName("slow-down-btn")
+            };
+
+            for (const [key, element] of Object.entries(elements)) {
+                if (!element) {
+                    console.error(`${key} not found in the DOM.`);
+                    return;
+                }
+            }
+
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+            if (lang === "en") {
+                elements.navbar.textContent = "News Bar";
+                elements.newsContent.textContent = "Hole In One News: New offers available today! | Book now for 20% discount | Upcoming sports events";
+                elements.contactLink.textContent = "Contact Us";
+                elements.accountLink.textContent = "My Account";
+                elements.visualFeedLink.textContent = "Photo Gallery";
+                elements.aboutLink.textContent = "About Us";
+                elements.facilitiesLink.textContent = "Facilities";
+                elements.offersLink.textContent = "Offers";
+                elements.scheduleLink.textContent = "Schedule";
+                elements.searchBox.placeholder = "Search...";
+                elements.restaurantTitle.textContent = "Our Restaurants and Cafes";
+                for (let btn of elements.playButtons) btn.textContent = "Learn About the Restaurant";
+                for (let btn of elements.pauseButtons) btn.textContent = "Pause";
+                for (let btn of elements.speedUpButtons) btn.textContent = "Speed Up";
+                for (let btn of elements.slowDownButtons) btn.textContent = "Slow Down";
+            } else if (lang === "pt") {
+                elements.navbar.textContent = "Barra de Notícias";
+                elements.newsContent.textContent = "Notícias do Hole In One: Novas ofertas disponíveis hoje! | Reserve agora para 20% de desconto | Eventos esportivos futuros";
+                elements.contactLink.textContent = "Contato";
+                elements.accountLink.textContent = "Minha Conta";
+                elements.visualFeedLink.textContent = "Galeria de Fotos";
+                elements.aboutLink.textContent = "Sobre Nós";
+                elements.facilitiesLink.textContent = "Instalações";
+                elements.offersLink.textContent = "Ofertas";
+                elements.scheduleLink.textContent = "Agenda";
+                elements.searchBox.placeholder = "Pesquisar...";
+                elements.restaurantTitle.textContent = "Nossos Restaurantes e Cafés";
+                for (let btn of elements.playButtons) btn.textContent = "Saiba Mais Sobre o Restaurante";
+                for (let btn of elements.pauseButtons) btn.textContent = "Pausar";
+                for (let btn of elements.speedUpButtons) btn.textContent = "Acelerar";
+                for (let btn of elements.slowDownButtons) btn.textContent = "Desacelerar";
+            } else {
+                elements.navbar.textContent = "شريط الأخبار";
+                elements.newsContent.textContent = "أخبار هول ان ون: عروض جديدة متاحة اليوم! | احجز الآن للحصول على خصم 20% | فعاليات رياضية قادمة";
+                elements.contactLink.textContent = "اتصل بنا";
+                elements.accountLink.textContent = "حسابي";
+                elements.visualFeedLink.textContent = "معرض الصور";
+                elements.aboutLink.textContent = "من نحن";
+                elements.facilitiesLink.textContent = "المرافق";
+                elements.offersLink.textContent = "العروض";
+                elements.scheduleLink.textContent = "جدول المواعيد";
+                elements.searchBox.placeholder = "بحث...";
+                elements.restaurantTitle.textContent = "المطاعم والمقاهي الخاصة بنا";
+                for (let btn of elements.playButtons) btn.textContent = "التعرف على المطعم";
+                for (let btn of elements.pauseButtons) btn.textContent = "إيقاف";
+                for (let btn of elements.speedUpButtons) btn.textContent = "تسريع";
+                for (let btn of elements.slowDownButtons) btn.textContent = "تبطيء";
+            }
+        }
+
+        function playAudio(id) {
+            let audio = document.getElementById(id);
+            if (audio) audio.play().catch(error => console.error("Error playing audio:", error));
+        }
+
+        function pauseAudio(id) {
+            let audio = document.getElementById(id);
+            if (audio) audio.pause();
+        }
+
+        function speedUp(id) {
+            let audio = document.getElementById(id);
+            if (audio) {
+                audio.playbackRate = Math.min(audio.playbackRate + 0.5, 2.0);
+            }
+        }
+
+        function slowDown(id) {
+            let audio = document.getElementById(id);
+            if (audio) {
+                audio.playbackRate = Math.max(audio.playbackRate - 0.5, 0.5);
+            }
+        }
+                // Validate Search Input
+                function validateSearchInput() {
+            const searchInput = document.getElementById("searchBox");
+            if (searchInput) {
+                const value = searchInput.value;
+                if (!value.includes("جولف") && document.documentElement.lang === "ar") {
+                    alert("الرجاء إدخال كلمات متعلقة بالجولف.");
+                } else if (!value.toLowerCase().includes("golf") && document.documentElement.lang === "en") {
+                    alert("Please enter golf-related terms.");
+                } else if (!value.toLowerCase().includes("golfe") && document.documentElement.lang === "pt") {
+                    alert("Por favor, insira termos relacionados ao golfe.");
+                }
+            }
+        }
+    </script>
+</body>
+</html>

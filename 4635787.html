@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="c:\Users\DELL\OneDrive\سطح المكتب\my project\All_In_One__3_-removebg-preview.png" type="image/png">
+    <title>All In One - الإقامة في الفنادق</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            color: #fff;
+            direction: rtl;
+            font-size: 16px;
+            transition: background-color 0.5s ease;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background-color: #1A5C1A;
+            color: #fff;
+            text-align: center;
+            line-height: 50px;
+            z-index: 1000;
+            direction: rtl;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #1A5C1A, #98FB98);
+            padding: 8px 15px;
+            position: fixed;
+            width: 100%;
+            top: 50px;
+            z-index: 1000;
+            box-sizing: border-box;
+            transition: background 0.5s ease;
+        }
+
+        .logo {
+            flex-grow: 1;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .logo img {
+            height: 80px;
+            transition: transform 0.5s ease, filter 0.5s ease;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.7));
+        }
+
+        .logo:hover img {
+            transform: scale(1.2) rotate(360deg);
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 1));
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            padding: 5px 15px;
+            margin: 0;
+            flex-grow: 2;
+            justify-content: space-evenly;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(152, 251, 152, 0.1));
+            border-radius: 20px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+            transition: background 0.5s ease;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 8px 20px;
+            transition: all 0.4s ease;
+            border-radius: 20px;
+            display: block;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-links a:hover {
+            color: #FFD700;
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #FFD700;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 70%;
+        }
+
+        .news-ticker {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            color: #1A5C1A;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 15px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            z-index: 1001;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        .news-content {
+            display: inline-block;
+            white-space: nowrap;
+            animation: scrollNews 20s linear infinite;
+            padding: 0 20px;
+            transition: color 0.5s ease;
+        }
+
+        @keyframes scrollNews {
+            from { transform: translateX(100%); }
+            to { transform: translateX(-100%); }
+        }
+
+        .content-wrapper {
+            position: relative;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            margin-top: 150px;
+        }
+
+        .hotels-section {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px 20px;
+            width: 100%;
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+
+        .hotels-title {
+            font-size: 2.5rem;
+            color: #1A5C1A;
+            font-weight: bold;
+            margin-bottom: 40px;
+            text-align: center;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            transition: color 0.5s ease;
+        }
+
+        .hotels-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hotel-item {
+            background-color: #fff;
+            border: 2px solid #1A5C1A;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hotel-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .hotel-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            border: 3px solid #1A5C1A;
+            margin-bottom: 10px;
+            transition: border-color 0.5s ease;
+        }
+
+        .hotel-item h3 {
+            font-size: 1.2rem;
+            color: #1A5C1A;
+            margin-bottom: 10px;
+            transition: color 0.5s ease;
+        }
+
+        .hotel-item p {
+            font-size: 1rem;
+            color: #333;
+            margin-bottom: 10px;
+            transition: color 0.5s ease;
+        }
+
+        .hotel-item .price {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #FF0000;
+            margin-bottom: 10px;
+            transition: color 0.5s ease;
+        }
+
+        .hotel-item button {
+            background-color: #1A5C1A;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .hotel-item button:hover {
+            background-color: #98FB98;
+            color: #1A5C1A;
+            transform: scale(1.05);
+        }
+
+        .booking-section {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px 20px;
+            width: 100%;
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+
+        .booking-title {
+            font-size: 2rem;
+            color: #1A5C1A;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .booking-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .booking-form input[type="text"],
+        .booking-form input[type="date"],
+        .booking-form input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 1rem;
+            border: 2px solid #1A5C1A;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .booking-form button {
+            background-color: #1A5C1A;
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .booking-form button:hover {
+            background-color: #98FB98;
+            color: #1A5C1A;
+            transform: translateY(-5px);
+        }
+
+        .map-section {
+            margin-top: 60px;
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .map-title {
+            font-size: 2rem;
+            color: #1A5C1A;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .map-section iframe {
+            width: 100%;
+            height: 400px;
+            border: 0;
+        }
+
+        .side-control {
+            position: fixed;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            background: #98FB98;
+            color: #1A5C1A;
+            border: 2px solid #1A5C1A;
+            padding: 15px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            z-index: 1002;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .side-control:hover {
+            background: #fff;
+            transform: translateY(-50%) scale(1.2);
+        }
+
+        .control-options {
+            display: none;
+            position: fixed;
+            top: 50%;
+            right: 60px;
+            transform: translateY(-50%);
+            background: rgba(26, 92, 26, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1002;
+            flex-direction: column;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .control-options.active {
+            display: flex;
+        }
+
+        .control-options button {
+            background: #fff;
+            color: #1A5C1A;
+            padding: 10px 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .control-options button img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .control-options button:hover {
+            background: #98FB98;
+            transform: scale(1.05);
+        }
+
+        .control-options button span {
+            font-weight: bold;
+            font-size: 20px;
+            color: #1A5C1A;
+        }
+
+        .google-search-box {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            background: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .google-search-box:focus {
+            background: #f0f0f0;
+        }
+
+        .search-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #1A5C1A;
+            cursor: pointer;
+            padding: 0;
+            transition: transform 0.3s ease, color 0.5s ease;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.2);
+            color: #98FB98;
+        }
+
+        .search-container {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(26, 92, 26, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            z-index: 1001;
+            animation: popUp 0.3s ease-in-out;
+            transition: background 0.5s ease;
+        }
+
+        @keyframes popUp {
+            from { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        .search-box {
+            width: 300px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            outline: none;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: width 0.3s ease, background 0.5s ease;
+        }
+
+        .search-box:focus {
+            width: 350px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .language-dropdown {
+            background-color: #1A5C1A;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 30px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .language-dropdown:hover {
+            background-color: #98FB98;
+            transform: scale(1.1);
+        }
+
+        .language-options {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #1A5C1A;
+            padding: 10px;
+            border-radius: 10px;
+            width: 150px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: background 0.5s ease;
+        }
+
+        .language-dropdown:hover .language-options {
+            display: block;
+        }
+
+        .language-options a {
+            color: #fff;
+            text-decoration: none;
+            display: block;
+            padding: 8px 0;
+            transition: all 0.3s ease;
+        }
+
+        .language-options a:hover {
+            background-color: #98FB98;
+            border-radius: 5px;
+            transform: translateX(-5px);
+        }
+
+        .nav-links .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .nav-links .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #1A5C1A;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        .nav-links .dropdown-content a {
+            color: #fff;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .nav-links .dropdown-content a:hover {
+            background-color: #98FB98;
+        }
+
+        .nav-links .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* تنسيقات متجاوبة */
+        @media only screen and (max-width: 1024px) {
+            .hotels-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media only screen and (max-width: 768px) {
+            .hotels-grid {
+                grid-template-columns: 1fr;
+            }
+            .hotel-item img {
+                height: 150px;
+            }
+            .hotels-title {
+                font-size: 1.8rem;
+            }
+            .booking-form input[type="text"],
+            .booking-form input[type="date"],
+            .booking-form input[type="number"] {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar" id="navbar">شريط التنقل</div>
+    <div class="news-ticker" id="newsTicker">
+        <div class="news-content" id="newsContent">أخبار هول ان ون: عروض جديدة على الإقامة اليوم! | احجز الآن للحصول على خصم 20% | فعاليات فندقية قادمة</div>
+    </div>
+    <header>
+        <ul class="nav-links">
+            <li>
+                <div class="language-dropdown" id="languageBtn">
+                    🌍
+                    <div class="language-options">
+                        <a href="#" onclick="changeLanguage('ar'); return false;">العربية</a>
+                        <a href="#" onclick="changeLanguage('en'); return false;">English</a>
+                        <a href="#" onclick="changeLanguage('pt'); return false;">Português</a>
+                    </div>
+                </div>
+            </li>
+            <li><a href="يارب .html" id="contactLink">اتصل بنا</a></li>
+            <li><a href="حسابي.html" id="accountLink">حسابي</a></li>
+            <li><a href="ت3غذية بصرية .html" id="visualFeedLink">معرض الصور</a></li>
+        </ul>
+        <div class="logo" onclick="window.location.href='#'">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\All_In_One__2_-removebg-preview.png" alt="شعار الموقع" class="logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="97 نحن .html" id="aboutLink">من نحن</a></li>
+            <li class="dropdown">
+                <a href="#" id="facilitiesLink">المرافق</a>
+                <div class="dropdown-content">
+                    <a href="7457900.html" id="facilityFields">ملاعب</a>
+                    <a href="Untit9779-1.html" id="facilityClubs">نوادي</a>
+                    <a href="4635787.html" id="facilityHotels">الإقامة في الفنادق</a>
+                    <a href="Untitled-.html" id="facilityRestaurants">المطاعم</a>
+                    <a href="968576-2937632-7.html" id="facilityStore">متجر</a>
+                    <a href="68333333333.html" id="facilityActivities">أنشطة أخرى</a>
+                </div>
+            </li>
+            <li><a href="العرو0-9ض  .html" id="offersLink">العروض</a></li>
+            <li><a href="جد6ول المواعيد  .html" id="scheduleLink">جدول المواعيد</a></li>
+        </ul>
+        <button class="search-btn" onclick="toggleSearch()">🔍</button>
+        <div class="search-container" id="searchBoxContainer">
+            <input type="text" id="searchBox" class="search-box" placeholder="بحث..." onblur="validateSearchInput()">
+        </div>
+    </header>
+
+    <div class="content-wrapper">
+        <div class="hotels-section">
+            <h2 class="hotels-title" id="hotelsTitle">الإقامة في الفنادق</h2>
+            <div class="hotels-grid">
+                <div class="hotel-item">
+                    <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\8be16742-3160-4303-9dfe-b212c8ec5b7c.jpg" alt="غرفة فاخرة">
+                    <h3 id="luxuryRoomTitle">غرفة فاخرة</h3>
+                    <p id="luxuryRoomDesc">غرفة واسعة مزودة بسرير كبير، تلفاز، وإطلالة خلابة على المنتجع.</p>
+                    <div class="price" id="luxuryRoomPrice">150 د.أ/ليلة</div>
+                    <button id="luxuryRoomButton" onclick="bookRoom()">احجز الآن</button>
+                </div>
+                <div class="hotel-item">
+                    <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\anantara_siam__two_bedroom_family_suite_bedroom_01_944x510_1.jpg" alt="جناح عائلي">
+                    <h3 id="familySuiteTitle">جناح عائلي</h3>
+                    <p id="familySuiteDesc">جناح مخصص للعائلات مع غرفتين نوم وصالة معيشة مريحة.</p>
+                    <div class="price" id="familySuitePrice">250 د.أ/ليلة</div>
+                    <button id="familySuiteButton" onclick="bookRoom()">احجز الآن</button>
+                </div>
+                <div class="hotel-item">
+                    <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\6607446c-3b38-485c-a206-f281ba9d4d9c.jpg" alt="غرفة قياسية">
+                    <h3 id="standardRoomTitle">غرفة قياسية</h3>
+                    <p id="standardRoomDesc">غرفة مريحة مع سرير مريح وحمام داخلي بتصميم عصري.</p>
+                    <div class="price" id="standardRoomPrice">100 د.أ/ليلة</div>
+                    <button id="standardRoomButton" onclick="bookRoom()">احجز الآن</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="booking-section">
+            <h2 class="booking-title" id="bookingTitle">احجز إقامتك الآن</h2>
+            <form class="booking-form" onsubmit="submitBooking(event)">
+                <input type="text" id="fullNameInput" placeholder="الاسم الكامل" required>
+                <input type="date" id="checkInInput" placeholder="تاريخ الوصول" required>
+                <input type="date" id="checkOutInput" placeholder="تاريخ المغادرة" required>
+                <input type="number" id="roomsInput" placeholder="عدد الغرف" min="1" required>
+                <button type="submit" id="confirmBookingButton">تأكيد الحجز</button>
+            </form>
+            <div id="bookingMessage" class="message"></div>
+        </div>
+
+        <div class="map-section">
+            <h2 class="map-title" id="mapTitle">موقع الفندق داخل المنتجع</h2>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3312.890284254189!2d36.81667021563228!3d33.51321528071751!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1518e6d8e869a9b7%3A0x9c8f7b3f3e1f4e9f!2sDamascus%2C%20Syria!5e0!3m2!1sen!2sus!4v1634567890!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </div>
+
+    <button class="side-control" onclick="toggleControls()">⚙️</button>
+    <div class="control-options" id="controlOptions">
+        <button onclick="zoomIn()" id="zoomInBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\plus-removebg-preview.png" alt="تكبير"> تكبير
+        </button>
+        <button onclick="zoomOut()" id="zoomOutBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\minus-removebg-preview.png" alt="تصغير"> تصغير
+        </button>
+        <button onclick="changeTheme('green')" id="themeGreenBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\image_1024.jpg" alt="أخضر"> أخضر
+        </button>
+        <button onclick="changeTheme('blue')" id="themeBlueBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\21F8AuUHk7L._AC_UF1000,1000_QL80_.jpg" alt="أزرق"> أزرق
+        </button>
+        <button onclick="changeTheme('dark')" id="themeDarkBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\images.jpg" alt="داكن"> داكن
+        </button>
+        <button onclick="changeTheme('silver')" id="themeSilverBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\45483_5.webp" alt="رمادي"> رمادي
+        </button>
+        <button onclick="changeTheme('white')" id="themeWhiteBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\WWCP-1.jpg" alt="أبيض"> أبيض
+        </button>
+        <button onclick="changeTheme('blue-dark')" id="themeBlueDarkBtn">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\075674ab13515696.jpg" alt="كحلي"> كحلي
+        </button>
+        <button onclick="googleSearch()" id="googleSearchBtn">
+            <span>G</span> بحث Google
+        </button>
+        <input type="text" id="googleSearchInput" class="google-search-box" placeholder="اكتب هنا للبحث في Google...">
+    </div>
+
+    <script>
+        function toggleSearch() {
+            const searchBox = document.getElementById("searchBoxContainer");
+            if (searchBox) searchBox.style.display = searchBox.style.display === "block" ? "none" : "block";
+            else console.error("Search box container not found.");
+        }
+
+        function toggleControls() {
+            const controlOptions = document.getElementById("controlOptions");
+            if (controlOptions) controlOptions.classList.toggle("active");
+            else console.error("Control options not found.");
+        }
+
+        let currentZoom = 1;
+        function zoomIn() {
+            currentZoom = Math.min(2, currentZoom + 0.2);
+            document.body.style.zoom = currentZoom;
+        }
+
+        function zoomOut() {
+            currentZoom = Math.max(0.5, currentZoom - 0.2);
+            document.body.style.zoom = currentZoom;
+        }
+
+        function changeTheme(theme) {
+            const header = document.querySelector("header");
+            const newsTicker = document.querySelector(".news-ticker");
+            const hotelsTitle = document.querySelector(".hotels-title");
+            const hotelItems = document.querySelectorAll(".hotel-item");
+            const bookingTitle = document.querySelector(".booking-title");
+            const mapTitle = document.querySelector(".map-title");
+            const navbar = document.querySelector(".navbar");
+
+            if (theme === "green") {
+                header.style.background = "linear-gradient(135deg, #1A5C1A, #98FB98)";
+                navbar.style.backgroundColor = "#1A5C1A";
+                newsTicker.style.background = "rgba(26, 92, 26, 0.9)";
+                newsTicker.style.color = "#fff";
+                hotelsTitle.style.color = "#1A5C1A";
+                bookingTitle.style.color = "#1A5C1A";
+                mapTitle.style.color = "#1A5C1A";
+                hotelItems.forEach(item => {
+                    item.style.borderColor = "#1A5C1A";
+                    item.querySelector("h3").style.color = "#1A5C1A";
+                    item.querySelector("img").style.borderColor = "#1A5C1A";
+                    item.querySelector("button").style.backgroundColor = "#1A5C1A";
+                    item.querySelector(".price").style.color = "#FF0000";
+                });
+            } else if (theme === "blue") {
+                header.style.background = "linear-gradient(135deg, #1E3A8A, #60A5FA)";
+                navbar.style.backgroundColor = "#1E3A8A";
+                newsTicker.style.background = "rgba(30, 58, 138, 0.9)";
+                newsTicker.style.color = "#fff";
+                hotelsTitle.style.color = "#1E3A8A";
+                bookingTitle.style.color = "#1E3A8A";
+                mapTitle.style.color = "#1E3A8A";
+                hotelItems.forEach(item => {
+                    item.style.borderColor = "#1E3A8A";
+                    item.querySelector("h3").style.color = "#1E3A8A";
+                    item.querySelector("img").style.borderColor = "#1E3A8A";
+                    item.querySelector("button").style.backgroundColor = "#1E3A8A";
+                    item.querySelector(".price").style.color = "#FF4500";
+                });
+            } else if (theme === "dark") {
+                header.style.background = "linear-gradient(135deg, #333, #666)";
+                navbar.style.backgroundColor = "#333";
+                newsTicker.style.background = "rgba(51, 51, 51, 0.9)";
+                newsTicker.style.color = "#fff";
+                hotelsTitle.style.color = "#fff";
+                bookingTitle.style.color = "#fff";
+                mapTitle.style.color = "#fff";
+                hotelItems.forEach(item => {
+                    item.style.borderColor = "#333";
+                    item.querySelector("h3").style.color = "#fff";
+                    item.querySelector("img").style.borderColor = "#333";
+                    item.querySelector("button").style.backgroundColor = "#333";
+                    item.querySelector(".price").style.color = "#FF6347";
+                });
+            } else if (theme === "silver") {
+                header.style.background = "linear-gradient(135deg, #C0C0C0, #D3D3D3)";
+                navbar.style.backgroundColor = "#C0C0C0";
+                newsTicker.style.background = "rgba(169, 169, 169, 0.9)";
+                newsTicker.style.color = "#fff";
+                hotelsTitle.style.color = "#666";
+                bookingTitle.style.color = "#666";
+                mapTitle.style.color = "#666";
+                hotelItems.forEach(item => {
+                    item.style.borderColor = "#C0C0C0";
+                    item.querySelector("h3").style.color = "#666";
+                    item.querySelector("img").style.borderColor = "#C0C0C0";
+                    item.querySelector("button").style.backgroundColor = "#C0C0C0";
+                    item.querySelector(".price").style.color = "#8B0000";
+                });
+            } else if (theme === "white") {
+                header.style.background = "linear-gradient(135deg, #fff, #f0f0f0)";
+                navbar.style.backgroundColor = "#fff";
+                newsTicker.style.background = "rgba(240, 240, 240, 0.9)";
+                newsTicker.style.color = "#333";
+                hotelsTitle.style.color = "#333";
+                bookingTitle.style.color = "#333";
+                mapTitle.style.color = "#333";
+                hotelItems.forEach(item => {
+                    item.style.borderColor = "#333";
+                    item.querySelector("h3").style.color = "#333";
+                    item.querySelector("img").style.borderColor = "#333";
+                    item.querySelector("button").style.backgroundColor = "#333";
+                    item.querySelector(".price").style.color = "#DC143C";
+                });
+            } else if (theme === "blue-dark") {
+                header.style.background = "linear-gradient(135deg, #000080, #1E90FF)";
+                navbar.style.backgroundColor = "#000080";
+                newsTicker.style.background = "rgba(0, 0, 139, 0.9)";
+                newsTicker.style.color = "#fff";
+                hotelsTitle.style.color = "#fff";
+                bookingTitle.style.color = "#fff";
+                mapTitle.style.color = "#fff";
+                hotelItems.forEach(item => {
+                    item.style.borderColor = "#000080";
+                    item.querySelector("h3").style.color = "#fff";
+                    item.querySelector("img").style.borderColor = "#000080";
+                    item.querySelector("button").style.backgroundColor = "#000080";
+                    item.querySelector(".price").style.color = "#FFA500";
+                });
+            }
+        }
+
+        function googleSearch() {
+            const searchInput = document.getElementById("googleSearchInput");
+            if (searchInput && searchInput.value.trim() !== "") {
+                const query = encodeURIComponent(searchInput.value);
+                window.open(`https://www.google.com/search?q=${query}`, "_blank");
+            } else {
+                alert("يرجى إدخال نص للبحث!");
+            }
+        }
+
+        function validateSearchInput() {
+            const searchInput = document.getElementById("searchBox");
+            if (searchInput) {
+                const value = searchInput.value;
+                if (!value.includes("فندق")) {
+                    alert("الرجاء إدخال كلمات متعلقة بالفنادق.");
+                }
+            } else {
+                console.error("Search box not found.");
+            }
+        }
+
+        function changeLanguage(lang) {
+            // تعيين اللغة والاتجاه
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+            // تعريف العناصر
+            const elements = {
+                navbar: document.getElementById("navbar"),
+                newsContent: document.getElementById("newsContent"),
+                contactLink: document.getElementById("contactLink"),
+                accountLink: document.getElementById("accountLink"),
+                visualFeedLink: document.getElementById("visualFeedLink"),
+                aboutLink: document.getElementById("aboutLink"),
+                facilitiesLink: document.getElementById("facilitiesLink"),
+                offersLink: document.getElementById("offersLink"),
+                scheduleLink: document.getElementById("scheduleLink"),
+                searchBox: document.getElementById("searchBox"),
+                facilityFields: document.getElementById("facilityFields"),
+                facilityClubs: document.getElementById("facilityClubs"),
+                facilityHotels: document.getElementById("facilityHotels"),
+                facilityRestaurants: document.getElementById("facilityRestaurants"),
+                facilityStore: document.getElementById("facilityStore"),
+                facilityActivities: document.getElementById("facilityActivities"),
+                zoomInBtn: document.getElementById("zoomInBtn"),
+                zoomOutBtn: document.getElementById("zoomOutBtn"),
+                themeGreenBtn: document.getElementById("themeGreenBtn"),
+                themeBlueBtn: document.getElementById("themeBlueBtn"),
+                themeDarkBtn: document.getElementById("themeDarkBtn"),
+                themeSilverBtn: document.getElementById("themeSilverBtn"),
+                themeWhiteBtn: document.getElementById("themeWhiteBtn"),
+                themeBlueDarkBtn: document.getElementById("themeBlueDarkBtn"),
+                googleSearchBtn: document.getElementById("googleSearchBtn"),
+                googleSearchInput: document.getElementById("googleSearchInput"),
+                hotelsTitle: document.getElementById("hotelsTitle"),
+                luxuryRoomTitle: document.getElementById("luxuryRoomTitle"),
+                luxuryRoomDesc: document.getElementById("luxuryRoomDesc"),
+                luxuryRoomPrice: document.getElementById("luxuryRoomPrice"),
+                luxuryRoomButton: document.getElementById("luxuryRoomButton"),
+                familySuiteTitle: document.getElementById("familySuiteTitle"),
+                familySuiteDesc: document.getElementById("familySuiteDesc"),
+                familySuitePrice: document.getElementById("familySuitePrice"),
+                familySuiteButton: document.getElementById("familySuiteButton"),
+                standardRoomTitle: document.getElementById("standardRoomTitle"),
+                standardRoomDesc: document.getElementById("standardRoomDesc"),
+                standardRoomPrice: document.getElementById("standardRoomPrice"),
+                standardRoomButton: document.getElementById("standardRoomButton"),
+                bookingTitle: document.getElementById("bookingTitle"),
+                fullNameInput: document.getElementById("fullNameInput"),
+                checkInInput: document.getElementById("checkInInput"),
+                checkOutInput: document.getElementById("checkOutInput"),
+                roomsInput: document.getElementById("roomsInput"),
+                confirmBookingButton: document.getElementById("confirmBookingButton"),
+                mapTitle: document.getElementById("mapTitle")
+            };
+
+            if (lang === "en") {
+                document.title = "All In One - Hotel Stays";
+                elements.navbar.textContent = "Navigation Bar";
+                elements.newsContent.textContent = "Hole in One News: New Hotel Offers Today! | Book Now for a 20% Discount | Upcoming Hotel Events";
+                elements.contactLink.textContent = "Contact Us";
+                elements.accountLink.textContent = "My Account";
+                elements.visualFeedLink.textContent = "Photo Gallery";
+                elements.aboutLink.textContent = "About Us";
+                elements.facilitiesLink.textContent = "Facilities";
+                elements.offersLink.textContent = "Offers";
+                elements.scheduleLink.textContent = "Schedule";
+                elements.searchBox.placeholder = "Search...";
+                elements.facilityFields.textContent = "Fields";
+                elements.facilityClubs.textContent = "Clubs";
+                elements.facilityHotels.textContent = "Hotel Stays";
+                elements.facilityRestaurants.textContent = "Restaurants";
+                elements.facilityStore.textContent = "Store";
+                elements.facilityActivities.textContent = "Other Activities";
+                elements.zoomInBtn.lastChild.nodeValue = " Zoom In";
+                elements.zoomOutBtn.lastChild.nodeValue = " Zoom Out";
+                elements.themeGreenBtn.lastChild.nodeValue = " Green";
+                elements.themeBlueBtn.lastChild.nodeValue = " Blue";
+                elements.themeDarkBtn.lastChild.nodeValue = " Dark";
+                elements.themeSilverBtn.lastChild.nodeValue = " Silver";
+                elements.themeWhiteBtn.lastChild.nodeValue = " White";
+                elements.themeBlueDarkBtn.lastChild.nodeValue = " Dark Blue";
+                elements.googleSearchBtn.lastChild.nodeValue = " Google Search";
+                elements.googleSearchInput.placeholder = "Type here to search on Google...";
+                elements.hotelsTitle.textContent = "Hotel Stays";
+                elements.luxuryRoomTitle.textContent = "Luxury Room";
+                elements.luxuryRoomDesc.textContent = "A spacious room equipped with a large bed, TV, and a stunning view of the resort.";
+                elements.luxuryRoomPrice.textContent = "150 JOD/night";
+                elements.luxuryRoomButton.textContent = "Book Now";
+                elements.familySuiteTitle.textContent = "Family Suite";
+                elements.familySuiteDesc.textContent = "A suite designed for families with two bedrooms and a comfortable living area.";
+                elements.familySuitePrice.textContent = "250 JOD/night";
+                elements.familySuiteButton.textContent = "Book Now";
+                elements.standardRoomTitle.textContent = "Standard Room";
+                elements.standardRoomDesc.textContent = "A cozy room with a comfortable bed and a modern en-suite bathroom.";
+                elements.standardRoomPrice.textContent = "100 JOD/night";
+                elements.standardRoomButton.textContent = "Book Now";
+                elements.bookingTitle.textContent = "Book Your Stay Now";
+                elements.fullNameInput.placeholder = "Full Name";
+                elements.checkInInput.placeholder = "Check-in Date";
+                elements.checkOutInput.placeholder = "Check-out Date";
+                elements.roomsInput.placeholder = "Number of Rooms";
+                elements.confirmBookingButton.textContent = "Confirm Booking";
+                elements.mapTitle.textContent = "Hotel Location within the Resort";
+            } else if (lang === "pt") {
+                document.title = "All In One - Estadias em Hotéis";
+                elements.navbar.textContent = "Barra de Navegação";
+                elements.newsContent.textContent = "Notícias do Hole in One: Novas Ofertas de Hotel Hoje! | Reserve Agora para um Desconto de 20% | Eventos de Hotel Futuros";
+                elements.contactLink.textContent = "Contato";
+                elements.accountLink.textContent = "Minha Conta";
+                elements.visualFeedLink.textContent = "Galeria de Fotos";
+                elements.aboutLink.textContent = "Sobre Nós";
+                elements.facilitiesLink.textContent = "Instalações";
+                elements.offersLink.textContent = "Ofertas";
+                elements.scheduleLink.textContent = "Cronograma";
+                elements.searchBox.placeholder = "Pesquisar...";
+                elements.facilityFields.textContent = "Campos";
+                elements.facilityClubs.textContent = "Clubes";
+                elements.facilityHotels.textContent = "Estadias em Hotéis";
+                elements.facilityRestaurants.textContent = "Restaurantes";
+                elements.facilityStore.textContent = "Loja";
+                elements.facilityActivities.textContent = "Outras Atividades";
+                elements.zoomInBtn.lastChild.nodeValue = " Aumentar Zoom";
+                elements.zoomOutBtn.lastChild.nodeValue = " Diminuir Zoom";
+                elements.themeGreenBtn.lastChild.nodeValue = " Verde";
+                elements.themeBlueBtn.lastChild.nodeValue = " Azul";
+                elements.themeDarkBtn.lastChild.nodeValue = " Escuro";
+                elements.themeSilverBtn.lastChild.nodeValue = " Prata";
+                elements.themeWhiteBtn.lastChild.nodeValue = " Branco";
+                elements.themeBlueDarkBtn.lastChild.nodeValue = " Azul Escuro";
+                elements.googleSearchBtn.lastChild.nodeValue = " Pesquisa Google";
+                elements.googleSearchInput.placeholder = "Digite aqui para pesquisar no Google...";
+                elements.hotelsTitle.textContent = "Estadias em Hotéis";
+                elements.luxuryRoomTitle.textContent = "Quarto de Luxo";
+                elements.luxuryRoomDesc.textContent = "Um quarto espaçoso equipado com uma cama grande, TV e uma vista deslumbrante do resort.";
+                elements.luxuryRoomPrice.textContent = "150 JOD/noite";
+                elements.luxuryRoomButton.textContent = "Reservar Agora";
+                elements.familySuiteTitle.textContent = "Suíte Familiar";
+                elements.familySuiteDesc.textContent = "Uma suíte projetada para famílias com dois quartos e uma área de estar confortável.";
+                elements.familySuitePrice.textContent = "250 JOD/noite";
+                elements.familySuiteButton.textContent = "Reservar Agora";
+                elements.standardRoomTitle.textContent = "Quarto Padrão";
+                elements.standardRoomDesc.textContent = "Um quarto aconchegante com uma cama confortável e um banheiro moderno privativo.";
+                elements.standardRoomPrice.textContent = "100 JOD/noite";
+                elements.standardRoomButton.textContent = "Reservar Agora";
+                elements.bookingTitle.textContent = "Reserve Sua Estadia Agora";
+                elements.fullNameInput.placeholder = "Nome Completo";
+                elements.checkInInput.placeholder = "Data de Check-in";
+                elements.checkOutInput.placeholder = "Data de Check-out";
+                elements.roomsInput.placeholder = "Número de Quartos";
+                elements.confirmBookingButton.textContent = "Confirmar Reserva";
+                elements.mapTitle.textContent = "Localização do Hotel dentro do Resort";
+            } else { // العربية (ar)
+                document.title = "All In One - الإقامة في الفنادق";
+                elements.navbar.textContent = "شريط التنقل";
+                elements.newsContent.textContent = "أخبار هول ان ون: عروض جديدة على الإقامة اليوم! | احجز الآن للحصول على خصم 20% | فعاليات فندقية قادمة";
+                elements.contactLink.textContent = "اتصل بنا";
+                elements.accountLink.textContent = "حسابي";
+                elements.visualFeedLink.textContent = "معرض الصور";
+                elements.aboutLink.textContent = "من نحن";
+                elements.facilitiesLink.textContent = "المرافق";
+                elements.offersLink.textContent = "العروض";
+                elements.scheduleLink.textContent = "جدول المواعيد";
+                elements.searchBox.placeholder = "بحث...";
+                elements.facilityFields.textContent = "ملاعب";
+                elements.facilityClubs.textContent = "نوادي";
+                elements.facilityHotels.textContent = "الإقامة في الفنادق";
+                elements.facilityRestaurants.textContent = "المطاعم";
+                elements.facilityStore.textContent = "متجر";
+                elements.facilityActivities.textContent = "أنشطة أخرى";
+                elements.zoomInBtn.lastChild.nodeValue = " تكبير";
+                elements.zoomOutBtn.lastChild.nodeValue = " تصغير";
+                elements.themeGreenBtn.lastChild.nodeValue = " أخضر";
+                elements.themeBlueBtn.lastChild.nodeValue = " أزرق";
+                elements.themeDarkBtn.lastChild.nodeValue = " داكن";
+                elements.themeSilverBtn.lastChild.nodeValue = " رمادي";
+                elements.themeWhiteBtn.lastChild.nodeValue = " أبيض";
+                elements.themeBlueDarkBtn.lastChild.nodeValue = " كحلي";
+                elements.googleSearchBtn.lastChild.nodeValue = " بحث Google";
+                elements.googleSearchInput.placeholder = "اكتب هنا للبحث في Google...";
+                elements.hotelsTitle.textContent = "الإقامة في الفنادق";
+                elements.luxuryRoomTitle.textContent = "غرفة فاخرة";
+                elements.luxuryRoomDesc.textContent = "غرفة واسعة مزودة بسرير كبير، تلفاز، وإطلالة خلابة على المنتجع.";
+                elements.luxuryRoomPrice.textContent = "150 د.أ/ليلة";
+                elements.luxuryRoomButton.textContent = "احجز الآن";
+                elements.familySuiteTitle.textContent = "جناح عائلي";
+                elements.familySuiteDesc.textContent = "جناح مخصص للعائلات مع غرفتين نوم وصالة معيشة مريحة.";
+                elements.familySuitePrice.textContent = "250 د.أ/ليلة";
+                elements.familySuiteButton.textContent = "احجز الآن";
+                elements.standardRoomTitle.textContent = "غرفة قياسية";
+                elements.standardRoomDesc.textContent = "غرفة مريحة مع سرير مريح وحمام داخلي بتصميم عصري.";
+                elements.standardRoomPrice.textContent = "100 د.أ/ليلة";
+                elements.standardRoomButton.textContent = "احجز الآن";
+                elements.bookingTitle.textContent = "احجز إقامتك الآن";
+                elements.fullNameInput.placeholder = "الاسم الكامل";
+                elements.checkInInput.placeholder = "تاريخ الوصول";
+                elements.checkOutInput.placeholder = "تاريخ المغادرة";
+                elements.roomsInput.placeholder = "عدد الغرف";
+                elements.confirmBookingButton.textContent = "تأكيد الحجز";
+                elements.mapTitle.textContent = "موقع الفندق داخل المنتجع";
+            }
+        }
+
+        function bookRoom() {
+            const lang = document.documentElement.lang;
+            if (lang === "en") {
+                alert("Room booked! We will contact you to confirm the details.");
+            } else if (lang === "pt") {
+                alert("Quarto reservado! Entraremos em contato para confirmar os detalhes.");
+            } else {
+                alert("تم حجز الغرفة! سيتم التواصل معك لتأكيد التفاصيل.");
+            }
+        }
+
+        function submitBooking(event) {
+            event.preventDefault();
+            const message = document.getElementById("bookingMessage");
+            const lang = document.documentElement.lang;
+            message.style.display = "block";
+            if (lang === "en") {
+                message.textContent = "Booking request sent successfully! We will contact you soon.";
+            } else if (lang === "pt") {
+                message.textContent = "Solicitação de reserva enviada com sucesso! Entraremos em contato em breve.";
+            } else {
+                message.textContent = "تم إرسال طلب الحجز بنجاح! سنتواصل معك قريبًا.";
+            }
+            setTimeout(() => {
+                message.style.display = "none";
+            }, 5000);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            changeLanguage(document.documentElement.lang || "ar");
+            changeTheme("green");
+        });
+    </script>
+</body>
+</html>

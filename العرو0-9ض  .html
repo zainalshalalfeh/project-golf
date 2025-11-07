@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="c:\Users\DELL\OneDrive\سطح المكتب\my project\All_In_One__3_-removebg-preview.png" type="image/png">
+    <title>All In One العروض</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            height: 100vh;
+            line-height: 1.6;
+            color: #fff;
+            direction: rtl;
+            font-size: 16px;
+            transition: background-color 0.5s ease, background-size 0.3s ease; /* إضافة انتقال سلس لتغيير حجم الخلفية */
+            overflow-x: hidden;
+            text-align: center;
+            background-image: url('file:///C:/Users/DELL/OneDrive/سطح%20المكتب/my%20project/Landscapes_05-870x580.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background-color: #333;
+            color: white;
+            text-align: center;
+            line-height: 50px;
+            z-index: 1000;
+        }
+
+        .image-container {
+            display: none;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #1a5c1a, #98fb98);
+            padding: 8px 15px;
+            position: fixed;
+            width: 100%;
+            top: 50px;
+            z-index: 1000;
+            box-sizing: border-box;
+            transition: background 0.5s ease;
+        }
+
+        .logo {
+            flex-grow: 1;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .logo img {
+            height: 80px;
+            transition: transform 0.5s ease, filter 0.5s ease;
+            filter: drop-shadow(0 0 10px rgba(152, 251, 152, 0.7));
+        }
+
+        .logo:hover img {
+            transform: scale(1.2) rotate(360deg);
+            filter: drop-shadow(0 0 20px rgba(152, 251, 152, 1));
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            padding: 5px 15px;
+            margin: 0;
+            flex-grow: 2;
+            justify-content: space-evenly;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(152, 251, 152, 0.1));
+            border-radius: 20px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+            transition: background 0.5s ease;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 8px 20px;
+            transition: all 0.4s ease;
+            border-radius: 20px;
+            display: block;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-links a:hover {
+            color: #98fb98;
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #98fb98;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 70%;
+        }
+
+        .news-ticker {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            color: #228B22;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 15px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            z-index: 1001;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        .news-content {
+            display: inline-block;
+            white-space: nowrap;
+            animation: scrollNews 20s linear infinite;
+            padding: 0 20px;
+            transition: color 0.5s ease;
+        }
+
+        @keyframes scrollNews {
+            from { transform: translateX(100%); }
+            to { transform: translateX(-100%); }
+        }
+
+        .content-wrapper {
+            position: relative;
+            width: 100%;
+            background: #fff;
+            padding: 20px;
+            text-align: center;
+            margin-top: 600px;
+        }
+
+        .welcome-section {
+            padding: 40px 20px;
+            background: #fff;
+            text-align: center;
+        }
+
+        .welcome-section h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .welcome-section h2::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background: #98fb98;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .welcome-section p {
+            font-size: 1.1rem;
+            color: #333;
+            max-width: 800px;
+            margin: 20px auto;
+            line-height: 1.8;
+        }
+
+        .welcome-section button {
+            background: #d4a017;
+            color: #fff;
+            border: none;
+            padding: 10px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .welcome-section button:hover {
+            background: #b58b00;
+        }
+
+        .side-control {
+            position: fixed;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            background: #98fb98;
+            color: #228B22;
+            border: 2px solid #228B22;
+            padding: 15px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            z-index: 1002;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .side-control:hover {
+            background: #fff;
+            transform: translateY(-50%) scale(1.2);
+        }
+
+        .control-options {
+            display: none;
+            position: fixed;
+            top: 50%;
+            right: 60px;
+            transform: translateY(-50%);
+            background: rgba(34, 139, 34, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1002;
+            flex-direction: column;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .control-options.active {
+            display: flex;
+        }
+
+        .control-options button {
+            background: #fff;
+            color: #228B22;
+            padding: 10px 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .control-options button img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .control-options button:hover {
+            background: #98fb98;
+            transform: scale(1.05);
+        }
+
+        .control-options button span {
+            font-weight: bold;
+            font-size: 20px;
+            color: #4285f4;
+        }
+
+        .google-search-box {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            background: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .google-search-box:focus {
+            background: #f0f0f0;
+        }
+
+        .search-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: white;
+            cursor: pointer;
+            padding: 0;
+            transition: transform 0.3s ease, color 0.5s ease;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.2);
+            color: #98fb98;
+        }
+
+        .search-container {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(34, 139, 34, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            z-index: 1001;
+            animation: popUp 0.3s ease-in-out;
+            transition: background 0.5s ease;
+        }
+
+        @keyframes popUp {
+            from { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        .search-box {
+            width: 300px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            outline: none;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: width 0.3s ease, background 0.5s ease;
+        }
+
+        .search-box:focus {
+            width: 350px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .language-dropdown {
+            background-color: #228B22;
+            color: white;
+            border: none;
+            padding: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 30px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .language-dropdown:hover {
+            background-color: #98fb98;
+            transform: scale(1.1);
+        }
+
+        .language-options {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #228B22;
+            padding: 10px;
+            border-radius: 10px;
+            width: 150px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: background 0.5s ease;
+        }
+
+        .language-dropdown:hover .language-options {
+            display: block;
+        }
+
+        .language-options a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 8px 0;
+            transition: all 0.3s ease;
+        }
+
+        .language-options a:hover {
+            background-color: #98fb98;
+            border-radius: 5px;
+            transform: translateX(-5px);
+        }
+
+        .nav-links .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .nav-links .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #4CAF50;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        .nav-links .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .nav-links .dropdown-content a:hover {
+            background-color: #3e8e41;
+        }
+
+        .nav-links .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .image-section {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 40px;
+            margin: 40px 0 0 20px;
+        }
+
+        .image-with-text {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .clickable-image {
+            width: 300px;
+            height: 225px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .clickable-image:hover {
+            transform: scale(1.1);
+        }
+
+        .image-text {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px;
+            border-radius: 5px;
+            color: #000;
+            max-width: 300px;
+            display: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            animation: slideIn 0.5s ease-in-out;
+            transition: color 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .offer-btn {
+            background: #228B22;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .offer-btn:hover {
+            background: #98fb98;
+        }
+
+        .video-section {
+            margin: 60px 0 20px 0;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .video-section h3 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .video-section h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 2px;
+            background: #98fb98;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        video {
+            width: 1000px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="news-ticker" id="newsTicker">
+        <div class="news-content" id="newsContent">أخبار هول ان ون: عروض جديدة متاحة اليوم! | احجز الآن للحصول على خصم 20% | فعاليات رياضية قادمة</div>
+    </div>
+    <header>
+        <ul class="nav-links">
+            <li>
+                <div class="language-dropdown" id="languageBtn">
+                    🌍
+                    <div class="language-options">
+                        <a href="#" onclick="changeLanguage('ar'); return false;">العربية</a>
+                        <a href="#" onclick="changeLanguage('en'); return false;">English</a>
+                        <a href="#" onclick="changeLanguage('pt'); return false;">Português</a>
+                    </div>
+                </div>
+            </li>
+            <li><a href="يارب .html" id="contactLink">اتصل بنا</a></li>
+            <li><a href="حسابي.html" id="accountLink">حسابي</a></li>
+            <li><a href="ت3غذية بصرية .html" id="visualFeedLink">معرض الصور</a></li>
+        </ul>
+        <div class="logo" onclick="window.location.href='#'">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\All_In_One__2_-removebg-preview.png" alt="شعار الموقع" class="logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="97 نحن .html" id="aboutLink">من نحن</a></li>
+            <li class="dropdown">
+                <a href="#" id="facilitiesLink">المرافق</a>
+                <div class="dropdown-content">
+                    <a href="7457900.html" id="facilityFields">ملاعب</a>
+                    <a href="Untit9779-1.html" id="facilityClubs">نوادي</a>
+                    <a href="4635787.html" id="facilityHotels">الإقامة في الفنادق</a>
+                    <a href="Untitled-.html" id="facilityRestaurants">المطاعم</a>
+                    <a href="968576-2937632-7.html" id="facilityStore">متجر</a>
+                    <a href="68333333333.html" id="facilityActivities">أنشطة أخرى</a>
+                </div>
+            </li>
+            <li><a href="العرو0-9ض  .html" id="offersLink">العروض</a></li>
+            <li><a href="جد6ول المواعيد  .html" id="scheduleLink">جدول المواعيد</a></li>
+        </ul>
+        <button class="search-btn" onclick="toggleSearch()">🔍</button>
+        <div class="search-container" id="searchBoxContainer">
+            <input type="text" id="searchBox" class="search-box" placeholder="بحث..." onblur="validateSearchInput()">
+        </div>
+    </header>
+
+    <button class="side-control" onclick="toggleControls()">⚙️</button>
+    <div class="control-options" id="controlOptions">
+        <button onclick="zoomIn()">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\plus-removebg-preview.png" alt="تكبير"> تكبير
+        </button>
+        <button onclick="zoomOut()">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\minus-removebg-preview.png" alt="تصغير"> تصغير
+        </button>
+        <button onclick="changeTheme('green')">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\image_1024.jpg" alt="أخضر"> أخضر
+        </button>
+        <button onclick="changeTheme('blue')">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\21F8AuUHk7L._AC_UF1000,1000_QL80_.jpg" alt="أزرق"> أزرق
+        </button>
+        <button onclick="changeTheme('dark')">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\images.jpg" alt="داكن"> داكن
+        </button>
+        <button onclick="changeTheme('silver')">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\45483_5.webp" alt="رمادي"> رمادي
+        </button>
+        <button onclick="changeTheme('white')">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\WWCP-1.jpg" alt="أبيض"> أبيض
+        </button>
+        <button onclick="changeTheme('blue-dark')">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\075674ab13515696.jpg" alt="كحلي"> كحلي
+        </button>
+        <button onclick="googleSearch()">
+            <span>G</span> بحث Google
+        </button>
+        <input type="text" id="googleSearchInput" class="google-search-box" placeholder="اكتب هنا للبحث في Google...">
+    </div>
+
+    <div class="content-wrapper">
+        <div class="welcome-section">
+            <h2>عروض هول ان ون | احفظ الموعد</h2>
+            <p>خذ استراحة من فوضى الحياة واستعد هدوءك الداخلي. احجز أحد عروضنا الخاصة اليوم وزر هول ان ون لتستمد الشعور بالإلهام. اكتشف عروض فنادق هول ان ون الآن! <br><br> اقض يوماً أو أسبوعاً، هول ان ون هو خيارك الأفضل! <br><br> هول ان ون هو الوجهة المثالية لحجز عطلتك أو إجازتك القادمة. من الرفاهية إلى الرياضة والمغامرات والإجازات المشمسة ولدينا مجموعة واسعة من عروض هول ان ون للعطلات تلبي احتياجات الأسرة بأكملها</p>
+        </div>
+
+        <div class="image-section">
+            <div class="image-with-text">
+                <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\تصميم بدون عنوان (1).png" alt="العرض الاول" class="clickable-image">
+                <button class="offer-btn" onclick="toggleText(1)">العرض الأول</button>
+                <p class="image-text" id="text1">عرض الخمس جولات يشمل العرض إقامة كاملة لمدة خمس ليالٍ في جناح فاخر خمس جولات - 18 حفرة جولة واحدة مضمونة في ملعب 'سي فيو' الشهير جلسة تدريب رقمية مجانية</p>
+            </div>
+            <div class="image-with-text">
+                <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\تصميم بدون عنوان (2).png" alt="العرض الثاني" class="clickable-image">
+                <button class="offer-btn" onclick="toggleText(2)">العرض الثاني</button>
+                <p class="image-text" id="text2">عرض الجولة الثلاثية يشمل العرض إقامة لمدة ليلتين في غرفة مزدوجة مع وجبة الإفطار ثلاث جولات - 18 حفرة، بما في ذلك جولة واحدة على ملعب 'سي فيو' الشهير (إن وجدت) تأجير مجاني للعربات خصم 20% لمتجر المحترفين</p>
+            </div>
+            <div class="image-with-text">
+                <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\تصميم بدون عنوان (3).png" alt="العرض الثالث" class="clickable-image">
+                <button class="offer-btn" onclick="toggleText(3)">العرض الثالث</button>
+                <p class="image-text" id="text3">عرض استراحة الاستجمام يشمل العرض إقامة ليلة واحدة مع وجبة إفطار كاملة الوصول إلى الملاعب (تطبق الرسوم ويستبعد ملعب 'سي فيو') تأجير نادي مجاني تتوفر الحزم المخصصة للفعاليات المؤسسية والإقامات الطويلة. يجب على العملاء الاتصال بالشركة لترتيب أي حزم مخصصة</p>
+            </div>
+        </div>
+
+        <div class="video-section">
+            <h3 id="videoTitle">جولة داخل نادي هول ان ون</h3>
+            <video controls>
+                <source src="c:\Users\DELL\OneDrive\سطح المكتب\my project\فيديو عن مطعم يقدم العديد من الأصناف Video.mp4" type="video/mp4">
+                المتصفح لا يدعم تشغيل الفيديو.
+            </video>
+        </div>
+    </div>
+
+    <script>
+        // تفعيل زر البحث
+        function toggleSearch() {
+            const searchContainer = document.getElementById('searchBoxContainer');
+            searchContainer.style.display = searchContainer.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function validateSearchInput() {
+            const searchBox = document.getElementById('searchBox');
+            if (searchBox.value.trim() === '') {
+                searchBox.placeholder = 'يرجى إدخال نص للبحث...';
+            }
+        }
+
+        // تفعيل زر الإعدادات
+        function toggleControls() {
+            const controlOptions = document.getElementById('controlOptions');
+            controlOptions.classList.toggle('active');
+        }
+
+        // تكبير وتصغير الصفحة بشكل معقول مع الخلفية
+        let currentFontSize = 16; // الحجم الأساسي للخط (بالبكسل)
+        let currentBackgroundSize = 100; // الحجم الأساسي للخلفية (بالنسبة المئوية)
+
+        function zoomIn() {
+            // تكبير النصوص
+            currentFontSize = Math.min(currentFontSize + 2, 20); // زيادة بحد أقصى 20px
+            document.documentElement.style.fontSize = `${currentFontSize}px`;
+
+            // تكبير الخلفية بشكل بسيط
+            currentBackgroundSize = Math.min(currentBackgroundSize + 5, 110); // زيادة بحد أقصى 110%
+            document.body.style.backgroundSize = `${currentBackgroundSize}%`;
+        }
+
+        function zoomOut() {
+            // تصغير النصوص
+            currentFontSize = Math.max(currentFontSize - 2, 12); // نقصان بحد أدنى 12px
+            document.documentElement.style.fontSize = `${currentFontSize}px`;
+
+            // تصغير الخلفية بشكل بسيط
+            currentBackgroundSize = Math.max(currentBackgroundSize - 5, 90); // نقصان بحد أدنى 90%
+            document.body.style.backgroundSize = `${currentBackgroundSize}%`;
+        }
+
+        // تغيير الثيمات مع تغيير العناوين والأشرطة ولون النصوص بجانب الصور ولون الأزرار
+        function changeTheme(theme) {
+            const welcomeTitle = document.querySelector('.welcome-section h2');
+            const videoTitle = document.querySelector('.video-section h3');
+            const newsTicker = document.querySelector('.news-ticker');
+            const newsContent = document.querySelector('.news-content');
+            const header = document.querySelector('header');
+            const imageTexts = document.querySelectorAll('.image-text');
+            const offerButtons = document.querySelectorAll('.offer-btn'); // اختيار جميع أزرار العروض
+
+            if (theme === 'green') {
+                welcomeTitle.style.color = '#98fb98';
+                videoTitle.style.color = '#98fb98';
+                newsTicker.style.background = 'rgba(152, 251, 152, 0.9)';
+                newsContent.style.color = '#228B22';
+                header.style.background = 'linear-gradient(135deg, #1a5c1a, #98fb98)';
+                imageTexts.forEach(text => text.style.color = '#228B22');
+                offerButtons.forEach(btn => btn.style.background = 'linear-gradient(135deg, #1a5c1a, #98fb98)'); // تطابق لون الشريط
+            } else if (theme === 'blue') {
+                welcomeTitle.style.color = '#87CEEB';
+                videoTitle.style.color = '#87CEEB';
+                newsTicker.style.background = 'rgba(135, 206, 235, 0.9)';
+                newsContent.style.color = '#0000FF';
+                header.style.background = 'linear-gradient(135deg, #00008B, #87CEEB)';
+                imageTexts.forEach(text => text.style.color = '#0000FF');
+                offerButtons.forEach(btn => btn.style.background = 'linear-gradient(135deg, #00008B, #87CEEB)'); // تطابق لون الشريط
+            } else if (theme === 'dark') {
+                welcomeTitle.style.color = '#FFF';
+                videoTitle.style.color = '#FFF';
+                newsTicker.style.background = 'rgba(255, 255, 255, 0.9)';
+                newsContent.style.color = '#333';
+                header.style.background = 'linear-gradient(135deg, #111, #666)';
+                imageTexts.forEach(text => text.style.color = '#333');
+                offerButtons.forEach(btn => btn.style.background = 'linear-gradient(135deg, #111, #666)'); // تطابق لون الشريط
+            } else if (theme === 'silver') {
+                welcomeTitle.style.color = '#333';
+                videoTitle.style.color = '#333';
+                newsTicker.style.background = 'rgba(255, 255, 255, 0.9)';
+                newsContent.style.color = '#333';
+                header.style.background = 'linear-gradient(135deg, #A9A9A9, #D3D3D3)';
+                imageTexts.forEach(text => text.style.color = '#333');
+                offerButtons.forEach(btn => btn.style.background = 'linear-gradient(135deg, #A9A9A9, #D3D3D3)'); // تطابق لون الشريط
+            } else if (theme === 'white') {
+                welcomeTitle.style.color = '#000';
+                videoTitle.style.color = '#000';
+                newsTicker.style.background = 'rgba(0, 0, 0, 0.9)';
+                newsContent.style.color = '#FFF';
+                header.style.background = 'linear-gradient(135deg, #D3D3D3, #FFF)';
+                imageTexts.forEach(text => text.style.color = '#000');
+                offerButtons.forEach(btn => btn.style.background = 'linear-gradient(135deg, #D3D3D3, #FFF)'); // تطابق لون الشريط
+            } else if (theme === 'blue-dark') {
+                welcomeTitle.style.color = '#87CEEB';
+                videoTitle.style.color = '#87CEEB';
+                newsTicker.style.background = 'rgba(135, 206, 235, 0.9)';
+                newsContent.style.color = '#1C2526';
+                header.style.background = 'linear-gradient(135deg, #1C2526, #4682B4)';
+                imageTexts.forEach(text => text.style.color = '#1C2526');
+                offerButtons.forEach(btn => btn.style.background = 'linear-gradient(135deg, #1C2526, #4682B4)'); // تطابق لون الشريط
+            }
+        }
+
+        // بحث Google
+        function googleSearch() {
+            const query = document.getElementById('googleSearchInput').value;
+            if (query) {
+                window.open(`https://www.google.com/search?q=${encodeURIComponent(query)}`, '_blank');
+            }
+        }
+
+        // تغيير اللغة للنصوص فقط دون التأثير على اتجاه الصفحة
+        function changeLanguage(lang) {
+            const text1 = document.getElementById('text1');
+            const text2 = document.getElementById('text2');
+            const text3 = document.getElementById('text3');
+            const welcomeTitle = document.querySelector('.welcome-section h2');
+            const welcomeText = document.querySelector('.welcome-section p');
+            const contactLink = document.getElementById('contactLink');
+            const accountLink = document.getElementById('accountLink');
+            const visualFeedLink = document.getElementById('visualFeedLink');
+            const aboutLink = document.getElementById('aboutLink');
+            const facilitiesLink = document.getElementById('facilitiesLink');
+            const offersLink = document.getElementById('offersLink');
+            const scheduleLink = document.getElementById('scheduleLink');
+            const videoTitle = document.querySelector('.video-section h3');
+            const offerButtons = document.querySelectorAll('.offer-btn');
+
+            if (lang === 'ar') {
+                text1.textContent = 'عرض الخمس جولات يشمل العرض إقامة كاملة لمدة خمس ليالٍ في جناح فاخر خمس جولات - 18 حفرة جولة واحدة مضمونة في ملعب \'سي فيو\' الشهير جلسة تدريب رقمية مجانية';
+                text2.textContent = 'عرض الجولة الثلاثية يشمل العرض إقامة لمدة ليلتين في غرفة مزدوجة مع وجبة الإفطار ثلاث جولات - 18 حفرة، بما في ذلك جولة واحدة على ملعب \'سي فيو\' الشهير (إن وجدت) تأجير مجاني للعربات خصم 20% لمتجر المحترفين';
+                text3.textContent = 'عرض استراحة الاستجمام يشمل العرض إقامة ليلة واحدة مع وجبة إفطار كاملة الوصول إلى الملاعب (تطبق الرسوم ويستبعد ملعب \'سي فيو\') تأجير نادي مجاني تتوفر الحزم المخصصة للفعاليات المؤسسية والإقامات الطويلة. يجب على العملاء الاتصال بالشركة لترتيب أي حزم مخصصة';
+                welcomeTitle.textContent = 'عروض هول ان ون | احفظ الموعد';
+                welcomeText.innerHTML = 'خذ استراحة من فوضى الحياة واستعد هدوءك الداخلي. احجز أحد عروضنا الخاصة اليوم وزر هول ان ون لتستمد الشعور بالإلهام. اكتشف عروض فنادق هول ان ون الآن! <br><br> اقض يوماً أو أسبوعاً، هول ان ون هو خيارك الأفضل! <br><br> هول ان ون هو الوجهة المثالية لحجز عطلتك أو إجازتك القادمة. من الرفاهية إلى الرياضة والمغامرات والإجازات المشمسة ولدينا مجموعة واسعة من عروض هول ان ون للعطلات تلبي احتياجات الأسرة بأكملها';
+                contactLink.textContent = 'اتصل بنا';
+                accountLink.textContent = 'حسابي';
+                visualFeedLink.textContent = 'معرض الصور';
+                aboutLink.textContent = 'من نحن';
+                facilitiesLink.textContent = 'المرافق';
+                offersLink.textContent = 'العروض';
+                scheduleLink.textContent = 'جدول المواعيد';
+                videoTitle.textContent = 'جولة داخل نادي هول ان ون';
+                offerButtons[0].textContent = 'العرض الأول';
+                offerButtons[1].textContent = 'العرض الثاني';
+                offerButtons[2].textContent = 'العرض الثالث';
+            } else if (lang === 'en') {
+                text1.textContent = 'The five-round offer includes full accommodation for five nights in a luxury suite, five 18-hole rounds, one guaranteed round at the famous \'Sea View\' course, and a free digital training session.';
+                text2.textContent = 'The three-round offer includes two nights\' stay in a double room with breakfast, three 18-hole rounds including one at the famous \'Sea View\' course (if available), free cart rental, and a 20% discount at the pro shop.';
+                text3.textContent = 'The relaxation break offer includes one night stay with a full breakfast, access to the courses (fees apply, excludes \'Sea View\' course), free club rental, and customized packages for corporate events and long stays. Customers must contact the company to arrange custom packages.';
+                welcomeTitle.textContent = 'All In One Offers | Save the Date';
+                welcomeText.innerHTML = 'Take a break from the chaos of life and regain your inner calm. Book one of our special offers today and visit All In One to feel inspired. Discover All In One hotel offers now! <br><br> Spend a day or a week, All In One is your best choice! <br><br> All In One is the perfect destination to book your next holiday or vacation. From luxury to sports, adventures, and sunny vacations, we have a wide range of All In One holiday offers that cater to the needs of the entire family.';
+                contactLink.textContent = 'Contact Us';
+                accountLink.textContent = 'My Account';
+                visualFeedLink.textContent = 'Photo Gallery';
+                aboutLink.textContent = 'About Us';
+                facilitiesLink.textContent = 'Facilities';
+                offersLink.textContent = 'Offers';
+                scheduleLink.textContent = 'Schedule';
+                videoTitle.textContent = 'Tour Inside All In One Club';
+                offerButtons[0].textContent = 'First Offer';
+                offerButtons[1].textContent = 'Second Offer';
+                offerButtons[2].textContent = 'Third Offer';
+            } else if (lang === 'pt') {
+                text1.textContent = 'A oferta de cinco rodadas inclui acomodação completa por cinco noites em uma suíte de luxo, cinco rodadas de 18 buracos, uma rodada garantida no famoso campo \'Sea View\' e uma sessão de treinamento digital gratuita.';
+                text2.textContent = 'A oferta de três rodadas inclui duas noites de estadia em quarto duplo com café da manhã, três rodadas de 18 buracos incluindo uma no famoso campo \'Sea View\' (se disponível), aluguel gratuito de carrinhos e 20% de desconto na loja de profissionais.';
+                text3.textContent = 'A oferta de pausa de relaxamento inclui uma noite de estadia com café da manhã completo, acesso aos campos (taxas aplicáveis, exclui o campo \'Sea View\'), aluguel de tacos gratuito e pacotes personalizados para eventos corporativos e estadias longas. Os clientes devem contatar a empresa para organizar pacotes personalizados.';
+                welcomeTitle.textContent = 'Ofertas All In One | Salve a Data';
+                welcomeText.innerHTML = 'Faça uma pausa no caos da vida e recupere sua calma interior. Reserve uma de nossas ofertas especiais hoje e visite o All In One para se sentir inspirado. Descubra as ofertas de hotéis All In One agora! <br><br> Passe um dia ou uma semana, o All In One é a sua melhor escolha! <br><br> O All In One é o destino perfeito para reservar suas próximas férias ou feriado. De luxo a esportes, aventuras e férias ensolaradas, temos uma ampla gama de ofertas de férias All In One que atendem às necessidades de toda a família.';
+                contactLink.textContent = 'Contato';
+                accountLink.textContent = 'Minha Conta';
+                visualFeedLink.textContent = 'Galeria de Fotos';
+                aboutLink.textContent = 'Sobre Nós';
+                facilitiesLink.textContent = 'Instalações';
+                offersLink.textContent = 'Ofertas';
+                scheduleLink.textContent = 'Agenda';
+                videoTitle.textContent = 'Tour Dentro do Clube All In One';
+                offerButtons[0].textContent = 'Primeira Oferta';
+                offerButtons[1].textContent = 'Segunda Oferta';
+                offerButtons[2].textContent = 'Terceira Oferta';
+            }
+        }
+        // Google Search
+        function googleSearch() {
+            const searchInput = document.getElementById("googleSearchInput");
+            if (searchInput && searchInput.value.trim() !== "") {
+                window.open(`https://www.google.com/search?q=${encodeURIComponent(searchInput.value)}`, "_blank");
+            } else {
+                alert("يرجى إدخال نص للبحث!");
+            }
+        }
+
+        // Validate Search Input
+        function validateSearchInput() {
+            const searchInput = document.getElementById("searchBox");
+            if (searchInput) {
+                const value = searchInput.value;
+                if (!value.includes("جولف") && document.documentElement.lang === "ar") {
+                    alert("الرجاء إدخال كلمات متعلقة بالجولف.");
+                } else if (!value.toLowerCase().includes("golf") && document.documentElement.lang === "en") {
+                    alert("Please enter golf-related terms.");
+                } else if (!value.toLowerCase().includes("golfe") && document.documentElement.lang === "pt") {
+                    alert("Por favor, insira termos relacionados ao golfe.");
+                }
+            }
+        }
+
+        // تفعيل النصوص بجانب الصور
+        function toggleText(id) {
+            const text = document.getElementById(`text${id}`);
+            text.style.display = text.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // تفعيل الشريط الإخباري
+        window.onload = function() {
+            document.getElementById('newsContent').textContent = 'أخبار هول ان ون: عروض جديدة متاحة اليوم! | احجز الآن للحصول على خصم 20% | فعاليات رياضية قادمة';
+        };
+    </script>
+</body>
+</html>

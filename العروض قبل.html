@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All In One - العروض</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            direction: rtl;
+            text-align: center;
+            background-color: #f0f0f0;
+            color: #333;
+            padding-top: 60px;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: #228B22;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 5px;
+        }
+
+        .nav-links a:hover {
+            color: #98fb98;
+        }
+
+        .content-wrapper {
+            margin-top: 70px;
+            padding: 20px;
+        }
+
+        .welcome-section h2 {
+            color: #228B22;
+            margin-bottom: 10px;
+        }
+
+        .welcome-section p {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .image-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 15px;
+        }
+
+        .image-with-text {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .clickable-image {
+            width: 150px;
+            height: 100px;
+            cursor: pointer;
+        }
+
+        .image-text {
+            background: #fff;
+            padding: 8px;
+            color: #228B22;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <ul class="nav-links">
+            <li><a href="#">اتصل بنا</a></li>
+            <li><a href="#">حسابي</a></li>
+        </ul>
+        <div class="logo">
+            <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\All_In_One__2_-removebg-preview.png" alt="شعار">
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">من نحن</a></li>
+            <li><a href="#">العروض</a></li>
+            <li><a href="#">جدول المواعيد</a></li>
+        </ul>
+    </header>
+
+    <div class="content-wrapper">
+        <div class="welcome-section">
+            <h2>عروض هول ان ون</h2>
+            <p>استمتع بعروضنا الخاصة اليوم!</p>
+        </div>
+
+        <div class="image-section">
+            <div class="image-with-text">
+                <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\تصميم بدون عنوان (1).png" alt="العرض الأول" class="clickable-image" onclick="toggleText(1)">
+                <p class="image-text" id="text1">إقامة 5 ليالٍ، 5 جولات</p>
+            </div>
+            <div class="image-with-text">
+                <img src="c:\Users\DELL\OneDrive\سطح المكتب\my project\تصميم بدون عنوان (2).png" alt="العرض الثاني" class="clickable-image" onclick="toggleText(2)">
+                <p class="image-text" id="text2">إقامة ليلتين، 3 جولات</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleText(id) {
+            const text = document.getElementById(`text${id}`);
+            text.style.display = text.style.display === "block" ? "none" : "block";
+        }
+    </script>
+</body>
+</html>
